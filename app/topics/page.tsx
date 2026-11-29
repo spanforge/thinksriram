@@ -7,3 +7,5 @@ export default function Topics() {
     <div className="pillar-grid topic-pillar-grid">{pillars.map(p => { const articles = all.filter(a => a.pillar === p.slug); return <section className="topic-section" key={p.slug}><h2><Link href={'/topics/' + p.slug}>{p.label}</Link></h2><p>{p.description}</p><p className="topic-count">{articles.length} {articles.length === 1 ? 'article' : 'articles'}</p>{articles.length > 0 && <ul className="topic-previews" aria-label={'Recent writing on ' + p.label}>{articles.slice(0, 3).map(a => <li key={a.url}><Link href={a.url}>{a.title}</Link></li>)}</ul>}<Link href={'/topics/' + p.slug}>Explore {p.label} →</Link></section>; })}</div>
   </div>;
 }
+
+export const dynamic = 'force-dynamic';

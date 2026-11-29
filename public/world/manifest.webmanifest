@@ -1,0 +1,15 @@
+{
+  "id": "/world",
+  "name": "Understand the World | Think Sriram",
+  "short_name": "Understand World",
+  "description": "Learn economics, money, business and technology through short lessons and practical simulations.",
+  "start_url": "/world",
+  "scope": "/world",
+  "display": "standalone",
+  "background_color": "#f8f8f1",
+  "theme_color": "#102c3a",
+  "icons": [
+    { "src": "/world/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/world/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

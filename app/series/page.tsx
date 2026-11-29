@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { getAllContent } from "@/lib/content";
 import { seriesSlug, seriesFor } from "@/lib/discovery";
 export const metadata = { title: "Series", alternates: { canonical: "/series" } };
@@ -10,3 +10,5 @@ export default function Series() {
     <Link href="/writing?series=standalone">Read essays outside a series →</Link>
   </div>;
 }
+
+export const dynamic = 'force-dynamic';

@@ -55,3 +55,5 @@ export default function StartHere() {
     <p className="start-here-archive"><Link href="/writing">Browse the full writing archive</Link></p>
   </div>;
 }
+
+export const dynamic = 'force-dynamic';

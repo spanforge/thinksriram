@@ -5,7 +5,6 @@ import { SiteFooter } from '@/components/layout/SiteFooter';
 import { authorName, site, base } from '@/lib/site';
 import { publication } from '@/lib/publication';
 import { PublicationAnalytics } from '@/components/PublicationAnalytics';
-export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   metadataBase: new URL(base),
   title: { default: 'Think Sriram | Better Careers, Brighter Futures', template: '%s | Think Sriram' },
