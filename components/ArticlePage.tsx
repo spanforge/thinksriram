@@ -6,6 +6,7 @@ import { authorName, base } from "@/lib/site";
 import { pillarFor } from "@/lib/publication";
 import { articleKind, relatedWriting, seriesFor, seriesSlug, seriesEntryLabel } from "@/lib/discovery";
 import { readNext, readingPath } from "@/lib/reading-path";
+import { ArticleToc, ReadingProgress } from "@/components/ReadingProgress";
 
 export function ArticlePage({ item }: { item: ContentItem }) {
   const all = getAllContent(), topic = pillarFor(item);
@@ -23,7 +24,9 @@ export function ArticlePage({ item }: { item: ContentItem }) {
   const schema = { "@context": "https://schema.org", "@type": "Article", headline: item.title, description: item.description,
     articleSection: [topic.label, item.subtopic].filter(Boolean), keywords: item.tags,
     datePublished: item.publishedAt, dateModified: item.updatedAt || item.publishedAt, author: { "@type": "Person", "@id": base + "/about#sriram", name: authorName, url: base + "/about" }, mainEntityOfPage: url };
+  const showContents = item.readingTime >= 3 && headings.length >= 3;
   return <article className="article-shell">
+    <ReadingProgress />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
     <header className="article-header">
       <p className="eyebrow">{articleKind(item)} · <Link href={`/topics/${topic.slug}`}>{topic.label}</Link></p>
@@ -33,9 +36,10 @@ export function ArticlePage({ item }: { item: ContentItem }) {
       {item.updatedAt && <p className="updated-date">Updated <time dateTime={item.updatedAt}>{formatDate(item.updatedAt)}</time>{item.correction && <> · <a href="#revision-note">Revision note</a></>}</p>}
       {item.series && <p className="series-position"><Link href={`/series/${seriesSlug(item.series)}`}>{item.series}</Link> · {seriesEntryLabel(item)}</p>}
     </header>
+    {showContents && <ArticleToc headings={headings.map(heading => ({ id: String(heading.id), label: String(heading.label) }))} />}
     {item.editorialNote && <p className="editorial-label">{item.editorialNote}</p>}
     {item.series === "Bhaja Govindam" && <aside className="series-context"><p>New to Bhaja Govindam? This devotional text is traditionally associated with Adi Shankara. Govinda is a name for Krishna; the commentary here offers reflective readings, not research findings.</p><Link href={`/series/${seriesSlug(item.series)}`}>Read the context and begin at Part 1 →</Link></aside>}
-    {item.readingTime >= 3 && headings.length >= 3 && <details className="article-contents">
+    {showContents && <details className="article-contents">
       <summary>On this page</summary>
       <nav aria-label="Article contents"><ul>{headings.map(heading => <li key={heading.id}>
         <a href={`#${heading.id}`}>{heading.label}</a>

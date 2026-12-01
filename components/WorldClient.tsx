@@ -6,6 +6,7 @@ import { createContext, Suspense, useContext, useEffect, useState } from 'react'
 import { paths, research } from '@/lib/world-data';
 import { assessmentGuidance } from '@/lib/world-assessments';
 import { tools } from '@/lib/world-tools';
+import { Icon } from './Icon';
 
 type Entry = { id: string; href: string; title: string; description: string; category: string; tags: string[] };
 type Progress = { saved: string[]; completed: string[]; history: string[]; theme: 'light' | 'dark' };
@@ -76,18 +77,18 @@ export function WorldFrame({ children }: { children: React.ReactNode }) {
       }
     }}>
       <div className="world-top"><div className="world-wrap world-top-inner">
-        <Link href="/world" className="world-brand"><span aria-hidden="true">◎</span> Understand the World</Link>
+        <Link href="/world" className="world-brand"><span aria-hidden="true"><Icon name="globe" size={18} /></span> Understand the World</Link>
         <nav className="world-desktop-nav" aria-label="Understand the World">
           {nav.filter(([label]) => label !== 'Home').map(([label, href]) => <Link key={href} href={href} aria-current={active(label, href) ? 'page' : undefined}>{label}</Link>)}
           <Link href="/world/data" aria-current={current === '/world/data' ? 'page' : undefined}>Data</Link>
         </nav>
-        <button className="world-theme" type="button" aria-label={state.theme === 'light' ? 'Use dark theme' : 'Use light theme'} onClick={() => setState(old => ({ ...old, theme: old.theme === 'light' ? 'dark' : 'light' }))}><span aria-hidden="true">{state.theme === 'light' ? '◐' : '☀'}</span></button>
+        <button className="world-theme" type="button" aria-label={state.theme === 'light' ? 'Use dark theme' : 'Use light theme'} onClick={() => setState(old => ({ ...old, theme: old.theme === 'light' ? 'dark' : 'light' }))}><Icon name={state.theme === 'light' ? 'moon' : 'sun'} size={18} /></button>
       </div></div>
       {!online && <p className="world-offline" role="status">You’re offline. Previously opened pages may still be available. External data requires a connection.</p>}
       {children}
       <div className="world-foot"><div className="world-wrap"><Link href="/world/about">About this project</Link><Link href="/world/glossary">Glossary</Link><Link href="/world/library">Research Library</Link><Link href="/world/data">World in Data</Link></div></div>
       <nav className="world-mobile-nav" aria-label="Understand the World mobile">
-        {nav.map(([label, href], index) => <Link key={href} href={href} aria-current={active(label, href) ? 'page' : undefined}><span aria-hidden="true">{['⌂', '◈', '▤', '⊞', '☆'][index]}</span>{label}</Link>)}
+        {nav.map(([label, href], index) => <Link key={href} href={href} aria-current={active(label, href) ? 'page' : undefined}><span aria-hidden="true"><Icon name={(['home', 'compass', 'book', 'sliders', 'bookmark'] as const)[index]} size={20} /></span>{label}</Link>)}
       </nav>
     </div>
   </ProgressContext.Provider>;
@@ -123,7 +124,7 @@ function SearchPanel({ entries }: { entries: Entry[] }) {
         {searchSubjects.map(([key, title]) => <option key={key} value={key}>{title}</option>)}
       </select></label>
     </div>
-    <div className="world-search-field"><span aria-hidden="true">⌕</span><input id="world-search" type="search" placeholder="Try inflation, cash flow or AI" value={query} onChange={event => { setQuery(event.target.value); setLimit(searchPageSize); }} autoComplete="off" /></div>
+    <div className="world-search-field"><span aria-hidden="true"><Icon name="search" size={20} /></span><input id="world-search" type="search" placeholder="Try inflation, cash flow or AI" value={query} onChange={event => { setQuery(event.target.value); setLimit(searchPageSize); }} autoComplete="off" /></div>
     {showResults && <div className="world-search-results">
       <p role="status">{matches.length ? `Showing ${Math.min(limit, matches.length)} of ${matches.length} matching lessons` : 'No lessons match this search.'}</p>
       {!!matches.length && <ul id="world-search-matches">{matches.slice(0, limit).map(item => <li key={item.id}><Link href={item.href}>{item.title}</Link></li>)}</ul>}

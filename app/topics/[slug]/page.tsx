@@ -18,7 +18,7 @@ export default async function Topic({ params }: { params: Promise<{ slug: string
   const articles = editorialArticles().filter(a => a.pillar === slug);
   const legacy = getAllContent().filter(p => topicFor(p).slug === slug);
   return <div className="shell page-content"><header className="page-heading"><Link href="/topics">Back to all topics</Link><h1>{topic.label}</h1><p>{topic.description}</p></header>
-    {slug === 'career-intelligence' && <aside className="collection-note"><h2>Looking for a practical resource?</h2><p>This page contains editorial writing. Paid guides, assessments, and reports are available separately.</p><Link href="/resources">Explore commercial resources →</Link></aside>}
+    {slug === 'career-intelligence' && <aside className="collection-note"><h2>Career Intelligence is coming</h2><p>A new set of practical career resources is being built. This page collects the editorial writing in the meantime.</p><Link href="/careers">See what’s coming →</Link></aside>}
     {isPillar ? articles.length ? <><h2>Recent &amp; recommended reading</h2><EditorialCards headingLevel={3} articles={articles} /></> : <div className="empty-note"><p>Writing in this collection will appear here as it is published.</p><Link href="/writing">Explore the full writing archive →</Link></div> : <WritingList headingLevel={2} items={legacy} />}
   </div>;
 }

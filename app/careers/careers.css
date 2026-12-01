@@ -1,0 +1,26 @@
+.ci-hero { position: relative; padding: var(--space-9) 0 var(--space-8); background: var(--brand-deep); color: #c3cedb; overflow: hidden; }
+.ci-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(45% 70% at 88% 20%, rgb(217 154 30 / .16), transparent 70%); pointer-events: none; }
+.ci-hero::after { content: ''; position: absolute; right: -120px; bottom: -160px; width: 440px; height: 440px; border-radius: 50%; border: 60px solid rgb(217 154 30 / .1); pointer-events: none; }
+.ci-hero .shell { position: relative; z-index: 1; }
+.ci-status { display: inline-flex; align-items: center; gap: 10px; margin-bottom: var(--space-5); padding: 6px 14px; border: 1px solid rgb(217 154 30 / .45); border-radius: var(--radius-pill); font: 600 var(--text-xs)/1.4 var(--font-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+.ci-status span { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgb(217 154 30 / .2); animation: ci-pulse 2.4s ease-in-out infinite; }
+@keyframes ci-pulse { 50% { box-shadow: 0 0 0 7px rgb(217 154 30 / 0); } }
+.ci-hero h1 { max-width: 15ch; color: #fff; font-size: clamp(2.5rem, 5.6vw, 4.5rem); line-height: 1.04; letter-spacing: -.03em; }
+.ci-lede { max-width: 620px; margin-bottom: 0; font-size: clamp(1.125rem, 1.8vw, 1.3125rem); line-height: 1.6; }
+.ci-hero .brand-button { background: var(--gold); border-color: var(--gold); color: var(--brand-deep); }
+.ci-hero .brand-button:hover { background: #e7ab31; border-color: #e7ab31; color: var(--brand-deep); }
+.ci-hero .secondary-button { background: transparent; border-color: rgb(255 255 255 / .3); color: #fff; }
+.ci-hero .secondary-button:hover { border-color: #fff; color: #fff; }
+.ci-hero :where(a):focus-visible { box-shadow: 0 0 0 2px var(--brand-deep), 0 0 0 4px #fff; }
+.ci-note { margin: var(--space-4) 0 0; font-size: var(--text-sm); color: #8f9db0; }
+.ci-section { padding-block: var(--space-8) 0; }
+.ci-pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); margin: 0; padding: 0; list-style: none; counter-reset: ci; }
+.ci-pillars li { counter-increment: ci; padding: var(--space-5); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); }
+.ci-pillars li::before { content: counter(ci, decimal-leading-zero); display: block; margin-bottom: var(--space-4); font: 600 var(--text-2xl)/1 var(--font-serif); color: var(--gold); }
+.ci-pillars h3 { margin-bottom: var(--space-2); }
+.ci-pillars p { margin: 0; color: var(--ink-muted); font-size: var(--text-base); }
+@media (max-width: 760px) {
+  .ci-hero { padding: var(--space-7) 0 var(--space-6); }
+  .ci-pillars { grid-template-columns: 1fr; }
+  .ci-section { padding-top: var(--space-7); }
+}

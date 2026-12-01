@@ -11,7 +11,7 @@ export default function About() {
     <p>You can expect accessible analysis and practical ideas, with sources where relevant. Reflective and philosophical essays offer interpretations rather than measured outcomes. <Link href="/editorial-notes">Read the editorial notes</Link>.</p>
     <h2>What you’ll find here</h2><ul>{pillars.slice(0, 4).map(p => <li key={p.slug}><Link href={'/topics/' + p.slug}>{p.label}</Link> — {p.description}</li>)}</ul>
     <p>The <Link href="/topics/ideas-and-perspectives">Ideas &amp; Perspectives archive</Link> preserves older philosophy, history, and reflective writing, including the complete <Link href="/series/bhaja-govindam">Bhaja Govindam series</Link>.</p>
-    <h2>Independent by design</h2><p>Think Sriram is a founder-led personal publication. The views are my own and do not represent any employer or organisation. It is not an institutional research team.</p><p>Separately labelled <Link href="/resources">commercial resources</Link> include existing guides, assessments, and reports.</p>
+    <h2>Independent by design</h2><p>Think Sriram is a founder-led personal publication. The views are my own and do not represent any employer or organisation. It is not an institutional research team.</p><p>A separate <Link href="/careers">Career Intelligence</Link> offering is being rebuilt and will be clearly labelled when it launches.</p>
     <h2>Read and subscribe</h2><p>This website is the permanent home of <Link href="/start-here">selected essays and reading paths</Link>, <Link href="/books">books</Link>, and the <Link href="/writing">writing archive</Link>. Subscribe on Substack for updates and selected new pieces.</p><a className="brand-button" href={publication.subscribeUrl}>Subscribe on Substack ↗</a>
   </article>;
 }

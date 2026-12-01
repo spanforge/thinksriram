@@ -5,10 +5,11 @@ import { evidence, indiaInflation } from '@/lib/world-evidence';
 import { tools } from '@/lib/world-tools';
 import { caseStudies } from '@/lib/world-cases';
 import { InflationPractice, ReaderPilot } from './WorldPractice';
+import { Icon, type IconName } from './Icon';
 import { articleBlocks, Markdown } from './Markdown';
 import { ContinueLearning, LessonActions, Library, Paths, Saved, Search, Simulator } from './WorldClient';
 
-const symbols = ['◒', '◈', '▥', '✳', '⊞', '◉'];
+const symbols: IconName[] = ['trending', 'coins', 'briefcase', 'cpu', 'flask', 'chart'];
 const summaries = {
   headline: 'Predict what happens to prices, read the evidence, and test your reasoning.',
   questions: 'Explore short problems from the archive and compare your reasoning with the explanation.',
@@ -48,7 +49,7 @@ export function WorldHome() {
     </div></section>
     <div className="world-wrap world-home-body">
       <section className="world-explore"><h2>Explore the subjects</h2><div className="world-tiles">
-        {tiles.map((tile, index) => <Link key={tile.key} className="world-tile" href={'/world/' + tile.key}><span className="world-tile-icon" aria-hidden="true">{symbols[index]}</span><h3>{tile.title}</h3><p>{tile.description}</p><span className="world-tile-detail">{tile.detail}</span></Link>)}
+        {tiles.map((tile, index) => <Link key={tile.key} className="world-tile" href={'/world/' + tile.key}><span className="world-tile-icon" aria-hidden="true"><Icon name={symbols[index]} size={22} /></span><h3>{tile.title}</h3><p>{tile.description}</p><span className="world-tile-detail">{tile.detail}</span></Link>)}
       </div></section>
       {question && <QuestionCard question={question} all={all} featured />}
       <ContinueLearning entries={publicEntries(all)} />

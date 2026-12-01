@@ -6,8 +6,8 @@ export function ContactComposer({ email }: { email: string }) {
   const [ready, setReady] = useState(false);
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get('interest') === 'career') {
-      setSubject('Career Intelligence resource question');
-      setMessage('My current role:\n\nThe decision I am working through:\n\nThe resource I am interested in:\n');
+      setSubject('Career Intelligence — what I would find useful');
+      setMessage('My current role:\n\nThe career decision I am working through:\n\nWhat would help me most:\n');
     }
   }, []);
   const body = `${name ? `From: ${name}\n\n` : ""}${message}`;
