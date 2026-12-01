@@ -20,6 +20,7 @@ const navItems: NavItem[] = [
   { label: 'Projects', id: 'projects', links: [
     ['Human Advantage', '/human-advantage', 'A project on the capabilities AI can’t replace'],
     ['Understand the World', '/world', 'Lessons and tools on economics, money and technology'],
+    ['AI Economics', '/ai-economics', 'The costs, investments and markets behind AI'],
     ['Career Intelligence', '/careers', 'Coming soon — new career resources in development'],
   ] },
   { label: 'About', href: '/about' },

@@ -11,6 +11,18 @@ function Inline({ text }: { text: string }) {
   })}</>;
 }
 
+function MarkdownTable({ text }: { text: string }) {
+  const cells = (row: string) => row.replace(/^\|/, "").replace(/\|$/, "").split("|").map(cell => cell.trim());
+  const [head, rule, ...body] = text.split("\n");
+  const align = cells(rule).map(cell => cell.endsWith(":") ? (cell.startsWith(":") ? "center" : "right") : undefined);
+  return <div className="table-scroll" tabIndex={0} role="region" aria-label="Table">
+    <table>
+      <thead><tr>{cells(head).map((cell, i) => <th key={i} scope="col" style={{ textAlign: align[i] }}><Inline text={cell} /></th>)}</tr></thead>
+      <tbody>{body.map((row, r) => <tr key={r}>{cells(row).map((cell, i) => <td key={i} style={{ textAlign: align[i] }}><Inline text={cell} /></td>)}</tr>)}</tbody>
+    </table>
+  </div>;
+}
+
 export function articleBlocks(body: string) {
   const used = new Set<string>();
   return renderMarkdown(body).map(block => {
@@ -29,6 +41,7 @@ export function Markdown({ blocks }: { blocks: ReturnType<typeof articleBlocks> 
   return <>{blocks.map((block, index) => {
     const text = <Inline text={block.text} />;
     if (block.type === "hr") return <hr key={index} />;
+    if (block.type === "table") return <MarkdownTable key={index} text={block.text} />;
     if (block.type === "h2") return <h2 key={index} id={block.id}>{text}</h2>;
     if (block.type === "h3") return <h3 key={index} id={block.id}>{text}</h3>;
     if (block.type === "quote") return <blockquote key={index}>{text}</blockquote>;

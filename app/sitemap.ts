@@ -1,4 +1,5 @@
 import { worldRoutes } from '@/lib/world';
+import { aiEconomicsRoutes } from '@/lib/ai-economics';
 import { humanAdvantageRoutes } from '@/lib/human-advantage';
 import { episodes, videos } from '@/lib/human-advantage-media';
 import { books, bookPath } from '@/lib/books';
@@ -14,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const media = [['podcasts', episodes()], ['videos', videos()]] as const;
   return [
     ...worldRoutes().map(route => ({ url: base + route })),
+    ...aiEconomicsRoutes().map(route => ({ url: base + route })),
     ...humanAdvantageRoutes().map(route => ({ url: base + route })),
     ...media.flatMap(([section, items]) => items.length ? [{ url: base + '/human-advantage/' + section }, ...items.map(item => ({ url: base + '/human-advantage/' + section + '/' + item.slug }))] : []),
     { url: base + '/books' },

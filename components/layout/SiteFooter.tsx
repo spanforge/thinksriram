@@ -5,7 +5,7 @@ import { BrandLockup } from '@/components/layout/SiteHeader';
 
 const columns: { title: string; links: [string, string, boolean?][] }[] = [
   { title: 'Read', links: [['Start Here', '/start-here'], ['Writing', '/writing'], ['Topics', '/topics'], ['Series', '/series'], ['Books', '/books']] },
-  { title: 'Projects', links: [['Human Advantage', '/human-advantage'], ['Understand the World', '/world'], ['Career Intelligence (coming soon)', '/careers']] },
+  { title: 'Projects', links: [['Human Advantage', '/human-advantage'], ['Understand the World', '/world'], ['AI Economics', '/ai-economics'],['Career Intelligence (coming soon)', '/careers']] },
   { title: 'About', links: [['About Sriram', '/about'], ['Editorial notes', '/editorial-notes'], ['Contact', '/contact'], ['Privacy', '/privacy']] },
 ];
 

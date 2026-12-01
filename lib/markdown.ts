@@ -8,7 +8,7 @@ export function cleanImportedText(body: string) {
 export function renderMarkdown(body: string) {
   const lines = cleanImportedText(body).replace(/\r\n?/g, "\n").split("\n");
   const blocks: { type: string; text: string }[] = [];
-  const special = (line: string) => /^(?:#{1,6}\s|>\s|[-*]\s|\d+\.\s|::verse)/.test(line.trim());
+  const special = (line: string) => /^(?:#{1,6}\s|>\s|[-*]\s|\d+\.\s|::verse|\|)/.test(line.trim());
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].trim();
     if (!line) continue;
@@ -16,6 +16,11 @@ export function renderMarkdown(body: string) {
       const verse: string[] = [];
       while (++i < lines.length && lines[i].trim() !== "::") verse.push(lines[i]);
       blocks.push({ type: "verse", text: verse.join("\n").trim() });
+    } else if (line.startsWith("|") && /^\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|?$/.test(lines[i + 1]?.trim() ?? "")) {
+      // Pipe table: header row, alignment row, then body rows.
+      const rows = [line, lines[++i].trim()];
+      while (i + 1 < lines.length && lines[i + 1].trim().startsWith("|")) rows.push(lines[++i].trim());
+      blocks.push({ type: "table", text: rows.join("\n") });
     } else if (/^(?:-{3,}|\*{3,}|_{3,})$/.test(line)) {
       blocks.push({ type: "hr", text: "" });
     } else if (/^#{1,6}\s/.test(line)) {
