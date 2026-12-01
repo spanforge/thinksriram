@@ -9,7 +9,7 @@ import { formatDate } from '@/lib/content';
 import { authorName, base } from '@/lib/site';
 import {
   aiEconomicsIntro, aiEconomicsPath as root, aiEconomicsTagline, aiEconomicsTitle, ainternalsUrl, editorialThreshold,
-  entriesForPillar, entryHref, entryPillars, formatForSection, formats, isPublic, pillarById, pillarBySlug, pillarHref,
+  entriesForPillar, entryHref, entryPillars, formatForSection, formats, isPublic, lessonLabel, lessonOrder, pillarById, pillarBySlug, pillarHref,
   pillars, previewEnabled, publicationBlockers, register, relatedEntries, searchEntries, visibleEntries,
   type Entry, type FormatKey, type Pillar, type SearchQuery,
 } from '@/lib/ai-economics';
@@ -38,7 +38,7 @@ function findPage(path: string[]) {
   const match = formatForSection(section);
   if (!match) return;
   const [type, format] = match;
-  const items = entries.filter(entry => entry.contentType === type);
+  const items = type === 'lesson' ? lessonOrder(entries) : entries.filter(entry => entry.contentType === type);
   if (!items.length) return;
   if (!slug) return { kind: 'format', title: format.plural, description: format.description, canonical, type, entries: items } as const;
   const entry = items.find(item => item.slug === slug);
@@ -83,7 +83,7 @@ function EntryCard({ entry, heading = 'h3' }: { entry: Entry; heading?: 'h2' | '
   const Heading = heading;
   const pillar = pillarById(entry.primaryPillar)!;
   return <article className="aie-card">
-    <p className="eyebrow">{formats[entry.contentType].label} · {pillar.label}</p>
+    <p className="eyebrow">{lessonLabel(entry) || formats[entry.contentType].label} · {pillar.label}</p>
     <Heading><Link href={entryHref(entry)}>{entry.title}</Link></Heading>
     {entry.deck && <p>{entry.deck}</p>}
     <EntryMeta entry={entry} />
@@ -136,7 +136,9 @@ function SubjectChips({ entries }: { entries: Entry[] }) {
 function Overview({ entries }: { entries: Entry[] }) {
   const research = entries.filter(entry => entry.contentType === 'research');
   const insights = entries.filter(entry => entry.contentType === 'insight');
+  const lessons = lessonOrder(entries);
   const quick: [string, string, string][] = [];
+  if (lessons.length) quick.push(['Lessons', `${root}/lessons`, 'Learn the economic foundations, in order']);
   if (research.length) quick.push(['Research', `${root}/research`, 'Long-form independent analysis']);
   if (insights.length) quick.push(['Insights', `${root}/insights`, 'Short economic perspectives']);
   if (entries.length) quick.push(['Explore subjects', `${root}/topics`, 'Twelve subjects, one search']);
@@ -150,6 +152,11 @@ function Overview({ entries }: { entries: Entry[] }) {
         {quick.map(([label, href, note]) => <Link key={href} href={href}><strong>{label}</strong><small>{note}</small></Link>)}
       </nav>}
     </header>
+
+    {lessons.length > 0 && <section className="aie-section" aria-labelledby="start-learning">
+      <div className="aie-section-head"><h2 id="start-learning">Start learning</h2><Link href={`${root}/lessons`}>All lessons</Link></div>
+      <div className="aie-feature-grid">{lessons.slice(0, 3).map(entry => <EntryCard key={entry.id} entry={entry} />)}</div>
+    </section>}
 
     {research.length > 0 && <section className="aie-section" aria-labelledby="featured-research">
       <div className="aie-section-head"><h2 id="featured-research">Featured research</h2><Link href={`${root}/research`}>All research</Link></div>
@@ -199,7 +206,7 @@ function Article({ entry, entries }: { entry: Entry; entries: Entry[] }) {
   return <article className="article-shell aie-article" lang={entry.language}>
     <ReadingProgress />
     <header className="article-header">
-      <p className="eyebrow"><Link href={`${root}/${format.section}`}>{format.label}</Link> · <Link href={pillarHref(primary)}>{primary.label}</Link></p>
+      <p className="eyebrow"><Link href={`${root}/${format.section}`}>{lessonLabel(entry) || format.label}</Link> · <Link href={pillarHref(primary)}>{primary.label}</Link></p>
       <h1>{entry.title}</h1>
       {entry.deck && <p className="article-deck">{entry.deck}</p>}
       <div className="article-meta"><Link href="/about">By {authorName}</Link><span>·</span>

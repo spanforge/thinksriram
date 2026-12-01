@@ -43,6 +43,7 @@ export type ContentType = typeof contentTypes[number];
 export const formats = {
   research: { label: 'Research', plural: 'Research', section: 'research', dir: 'research', description: 'Long-form independent analysis.' },
   insight: { label: 'Insight', plural: 'Insights', section: 'insights', dir: 'insights', description: 'Short-form economic perspectives.' },
+  lesson: { label: 'Lesson', plural: 'Lessons', section: 'lessons', dir: 'lessons', description: 'Structured lessons on the economic foundations of AI, in order.' },
 } as const;
 export type FormatKey = keyof typeof formats;
 
@@ -56,6 +57,8 @@ export type Entry = {
   externalResources: { label: string; url: string }[];
   /** Optional: summary used as the standfirst when the manuscript has none, plus a cover image served from /public. */
   description?: string; image?: string; imageAlt?: string;
+  /** Lessons only: the module they belong to and their order within it. */
+  module?: string; lesson?: number;
   deck: string; body: string; readingTime: number; file: string;
 };
 
@@ -132,6 +135,10 @@ function validate(data: Record<string, unknown>, file: string, folderType: Forma
   need('description', data.description === undefined || (typeof data.description === 'string' && data.description.trim().length > 0));
   need('image', data.image === undefined || (typeof data.image === 'string' && /^\/images\/\S+\.(?:png|jpe?g|webp)$/.test(data.image)));
   need('imageAlt', data.image === undefined || (typeof data.imageAlt === 'string' && data.imageAlt.trim().length > 0));
+  if (folderType === 'lesson') {
+    need('module', typeof data.module === 'string' && data.module.trim().length > 0);
+    need('lesson', typeof data.lesson === 'number' && Number.isInteger(data.lesson) && data.lesson > 0);
+  }
   need('provenance.originalBrand', typeof provenance?.originalBrand === 'string');
   need('provenance.migratedAt', provenance?.migratedAt === null || isDate(provenance?.migratedAt));
   return errors;
@@ -152,7 +159,7 @@ function prepareBody(body: string, title: string, image?: string, description?: 
   }
   const cover = text.match(/^!\[[^\]]*\]\(([^)\s]+)\)\s*\n/);
   if (cover && cover[1] === image) text = text.slice(cover[0].length).trim();
-  text = text.replace(/^\*Think Sriram \|[^*\n]+\*\s*\n/, '').trim();
+  text = text.replace(/^\*{1,2}Think Sriram \|[^*\n]+\*{1,2}\s*\n/, '').trim();
   let deck = '';
   const standfirst = text.match(/^\*([^*\n]+)\*\s*\n/);
   if (standfirst) { deck = standfirst[1].trim(); text = text.slice(standfirst[0].length).trim(); }
@@ -215,6 +222,11 @@ export function visibleEntries(): Entry[] {
     .filter(entry => isPublic(entry) || (preview && !['planned', 'archived'].includes(entry.editorial.status)))
     .sort((a, b) => (b.publishedAt ?? '9999').localeCompare(a.publishedAt ?? '9999') || a.title.localeCompare(b.title));
 }
+
+/** Lessons read in course order: by module, then lesson number. */
+export const lessonOrder = (entries: Entry[]) => entries.filter(entry => entry.contentType === 'lesson')
+  .sort((a, b) => (a.module ?? '').localeCompare(b.module ?? '') || (a.lesson ?? 0) - (b.lesson ?? 0));
+export const lessonLabel = (entry: Entry) => entry.lesson ? `${entry.module} · Lesson ${String(entry.lesson).padStart(2, '0')}` : '';
 
 export const pillarById = (id: string) => pillars.find(p => p.id === id);
 export const pillarBySlug = (slug: string) => pillars.find(p => p.slug === slug);
