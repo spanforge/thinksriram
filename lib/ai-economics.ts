@@ -54,6 +54,8 @@ export type Entry = {
   media: { youtube: string | null; audio: string | null; transcript: string | null };
   provenance: { originalBrand: string; originalVersion: string; migratedAt: string | null };
   externalResources: { label: string; url: string }[];
+  /** Optional: summary used as the standfirst when the manuscript has none, plus a cover image served from /public. */
+  description?: string; image?: string; imageAlt?: string;
   deck: string; body: string; readingTime: number; file: string;
 };
 
@@ -127,23 +129,37 @@ function validate(data: Record<string, unknown>, file: string, folderType: Forma
   need('editorial.sourceVerified', typeof editorial?.sourceVerified === 'boolean');
   need('editorial.originalityVerified', typeof editorial?.originalityVerified === 'boolean');
   need('media', typeof data.media === 'object' && data.media !== null);
+  need('description', data.description === undefined || (typeof data.description === 'string' && data.description.trim().length > 0));
+  need('image', data.image === undefined || (typeof data.image === 'string' && /^\/images\/\S+\.(?:png|jpe?g|webp)$/.test(data.image)));
+  need('imageAlt', data.image === undefined || (typeof data.imageAlt === 'string' && data.imageAlt.trim().length > 0));
   need('provenance.originalBrand', typeof provenance?.originalBrand === 'string');
   need('provenance.migratedAt', provenance?.migratedAt === null || isDate(provenance?.migratedAt));
   return errors;
 }
 
-/** Display-only tidy-up: the title and standfirst render in the header, and bare source URLs become links. The stored manuscript is unchanged. */
-function prepareBody(body: string, title: string) {
+const sourceLink = (url: string) => `[${new URL(url).hostname.replace(/^www\./, '')}](${url})`;
+
+/**
+  Display-only tidy-up. The title, cover image, brand byline and standfirst render in the header,
+  bare source URLs become links, and a blank-line-separated reference list renders as one list.
+  The stored manuscript is unchanged.
+*/
+function prepareBody(body: string, title: string, image?: string, description?: string) {
   let text = body.replace(/\r\n?/g, '\n').trim();
   if (text.startsWith('# ')) {
     const [first, ...rest] = text.split('\n');
     if (first.slice(2).trim() === title) text = rest.join('\n').trim();
   }
+  const cover = text.match(/^!\[[^\]]*\]\(([^)\s]+)\)\s*\n/);
+  if (cover && cover[1] === image) text = text.slice(cover[0].length).trim();
+  text = text.replace(/^\*Think Sriram \|[^*\n]+\*\s*\n/, '').trim();
   let deck = '';
   const standfirst = text.match(/^\*([^*\n]+)\*\s*\n/);
   if (standfirst) { deck = standfirst[1].trim(); text = text.slice(standfirst[0].length).trim(); }
-  text = text.replace(/^(\d+\.\s.+)\n(https?:\/\/\S+)$/gm, (_, item: string, url: string) => `${item} [${new URL(url).hostname.replace(/^www\./, '')}](${url})`);
-  return { deck, body: text };
+  text = text.replace(/^(\d+\.\s.+)\n(https?:\/\/\S+)$/gm, (_, item: string, url: string) => `${item} ${sourceLink(url)}`)
+    .replace(/^(\d+\.\s.+?)\s(https?:\/\/\S+)$/gm, (_, item: string, url: string) => `${item} ${sourceLink(url)}`)
+    .replace(/^(\d+\.\s.+)\n\n(?=\d+\.\s)/gm, '$1\n');
+  return { deck: deck || description?.trim() || '', body: text };
 }
 
 let cache: Entry[] | null = null;
@@ -160,7 +176,7 @@ export function allEntries(): Entry[] {
       const { data, body } = parseFrontmatter(fs.readFileSync(path.join(dir, file), 'utf8'), file);
       const problems = validate(data, file, type);
       if (problems.length) { errors.push(`${format.dir}/${file}: ${problems.join('; ')}`); continue; }
-      const prepared = prepareBody(body, String(data.title));
+      const prepared = prepareBody(body, String(data.title), data.image as string | undefined, data.description as string | undefined);
       entries.push({ ...(data as unknown as Entry), ...prepared, file: `${format.dir}/${file}`,
         readingTime: Math.max(1, Math.round(prepared.body.split(/\s+/).length / 220)) });
     }

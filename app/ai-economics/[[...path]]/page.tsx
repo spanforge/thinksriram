@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { articleBlocks, Markdown } from '@/components/Markdown';
@@ -55,7 +56,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title, description: page.description, alternates: { canonical: page.canonical },
     robots: pageIsPublic(page) ? undefined : { index: false, follow: false },
     openGraph: { title: page.title, description: page.description, url: page.canonical, siteName: 'Think Sriram', locale: 'en_GB',
-      type: page.kind === 'entry' ? 'article' : 'website', images: [{ url: '/opengraph-image', width: 1200, height: 630 }] },
+      type: page.kind === 'entry' ? 'article' : 'website',
+      images: page.kind === 'entry' && page.entry.image ? [{ url: page.entry.image, alt: page.entry.imageAlt }] : [{ url: '/opengraph-image', width: 1200, height: 630 }] },
   };
 }
 
@@ -204,6 +206,7 @@ function Article({ entry, entries }: { entry: Entry; entries: Entry[] }) {
         {entry.publishedAt && isPublic(entry) ? <time dateTime={entry.publishedAt}>{formatDate(entry.publishedAt)}</time> : <span>Version {entry.version}</span>}
         <span>· {entry.readingTime} min read</span></div>
     </header>
+    {entry.image && <figure className="aie-cover"><Image src={entry.image} alt={entry.imageAlt ?? ''} width={1672} height={941} priority sizes="(max-width: 900px) 100vw, 880px" /></figure>}
     <EditorialStatus entry={entry} />
     {headings.length >= 3 && <ArticleToc headings={headings} />}
     <div className="article-body"><Markdown blocks={blocks} /></div>
@@ -249,6 +252,7 @@ function schemaFor(page: Page) {
   const url = base + page.canonical;
   if (page.kind === 'entry' && isPublic(page.entry)) return { '@type': 'Article', headline: page.entry.title, description: page.description,
     inLanguage: page.entry.language, datePublished: page.entry.publishedAt, articleSection: entryPillars(page.entry).map(p => p.label),
+    ...(page.entry.image ? { image: base + page.entry.image } : {}),
     author: { '@type': 'Person', '@id': base + '/about#sriram', name: authorName, url: base + '/about' }, mainEntityOfPage: url };
   return { '@type': 'CollectionPage', name: page.title, description: page.description, url };
 }

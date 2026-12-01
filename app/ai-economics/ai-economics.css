@@ -94,3 +94,7 @@
   .aie-subnav { position: static; }
   .aie-search { grid-template-columns: 1fr; padding: var(--space-4); }
 }
+
+/* Article cover image */
+.aie-cover { margin: 0 auto 2rem; max-width: 880px; }
+.aie-cover img { display: block; width: 100%; height: auto; border-radius: 10px; }

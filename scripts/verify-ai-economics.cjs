@@ -82,7 +82,8 @@ for (const r of register.entries) {
   if (r.primaryPillar && !pillars.has(r.primaryPillar)) fail(`register ${r.id}: unknown pillar`);
   const m = manuscripts.find(x => x.id === r.id);
   if (['approved', 'published'].includes(r.publicationStatus) && !m) fail(`register ${r.id}: ${r.publicationStatus} without a manuscript`);
-  if (r.assetKind !== 'recovered-original' && ['approved', 'published'].includes(r.publicationStatus)) fail(`register ${r.id}: ${r.assetKind} cannot be approved as an original`);
+  // Only complete manuscripts may publish: recovered archive originals or new original writing, never plans, summaries or reconstructions.
+  if (!['recovered-original', 'original'].includes(r.assetKind) &&['approved', 'published'].includes(r.publicationStatus)) fail(`register ${r.id}: ${r.assetKind} cannot be approved as an original`);
   if (m) {
     if (m.editorial.status !== r.publicationStatus) fail(`register ${r.id}: status ${r.publicationStatus} ≠ manuscript ${m.editorial.status}`);
     if (m.version !== r.latestVersion) fail(`register ${r.id}: version ${r.latestVersion} ≠ manuscript ${m.version}`);
