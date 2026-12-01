@@ -6,11 +6,13 @@ import { NewsletterSignup } from '@/components/NewsletterSignup';
 import { BookCover } from '@/components/BookReader';
 import { bookPath, getBook } from '@/lib/books';
 import { formatDate } from '@/lib/content';
+import { latestAdditions } from '@/lib/latest';
 export const metadata = { title: { absolute: 'Think Sriram | Better Careers, Brighter Futures' }, description: publication.description, alternates: { canonical: '/' } };
 export default function Home() {
   const latest = latestThinking();
   const featured = latest.find(article => article.url.startsWith('/')) ?? editorialArticles().find(article => article.url.startsWith('/'));
   const book = getBook('before-you-reach-a-conclusion');
+  const added = latestAdditions(3);
   return <>
     <section className="publication-hero"><div className="shell">
       <p className="eyebrow">AN INDEPENDENT PUBLICATION</p>
@@ -40,6 +42,16 @@ export default function Home() {
       <p className="home-reading-path"><Link href="/start-here">Start with five selected reads</Link></p>
     </div></section>
     <div className="shell">
+      {added.length > 0 && <section className="publication-section" aria-labelledby="recently-added-heading">
+        <div className="section-heading"><h2 id="recently-added-heading">Recently Added</h2></div>
+        <div className="editorial-grid">{added.map(item => <article className="editorial-card" key={item.href}>
+          <p className="eyebrow">{item.section} · {item.kind}</p>
+          <h3><Link href={item.href}>{item.title}</Link></h3>
+          <time dateTime={item.publishedAt}>{formatDate(item.publishedAt)}</time>
+          <p>{item.description}</p>
+          <Link className="article-read" href={item.href} aria-label={`Open: ${item.title}`}>Read <span aria-hidden="true">→</span></Link>
+        </article>)}</div>
+      </section>}
       <section className="publication-section"><div className="section-heading"><h2>Latest Thinking</h2><Link href="/writing">All writing →</Link></div><EditorialCards articles={latest.filter(article => article !== featured)} /></section>
       <section className="publication-section" aria-labelledby="explore-heading"><div className="section-heading"><h2 id="explore-heading">Explore What Matters</h2><Link href="/topics">All topics →</Link></div>
         <div className="area-doors">{areas.map(area => <article className="area-door" key={area.slug}>
