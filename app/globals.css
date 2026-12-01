@@ -164,6 +164,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: var(--space-7) 0; }
 .home-feature-link { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin-top: auto; font: 600 var(--text-sm)/1 var(--font-sans); text-decoration: none; }
 .home-feature-link::after { content: '→'; transition: transform .2s var(--ease); }
 .home-feature-link:hover::after { transform: translateX(3px); }
+.home-recent { margin-bottom: var(--space-7); }
+.home-recent .section-heading h2 { font-size: var(--text-xl, 1.5rem); }
 .home-reading-path { margin: var(--space-5) 0 0; font-size: var(--text-sm); }
 .home-reading-path a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .home-book { display: grid; grid-template-columns: minmax(90px, 132px) minmax(0, 1fr); gap: clamp(16px, 3vw, 28px); align-items: center; background: linear-gradient(180deg, #fffdf8, var(--surface)); }
