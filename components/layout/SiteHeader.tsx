@@ -5,26 +5,24 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import config from '@/content/publication.json';
+import { areas, ventures } from '@/lib/areas';
 
 type MenuLink = [label: string, href: string, note?: string];
 type NavItem = { label: string; href: string } | { label: string; id: string; links: MenuLink[]; also?: string[] };
 
 const navItems: NavItem[] = [
   { label: 'Start Here', href: '/start-here' },
-  { label: 'Writing', id: 'writing', also: ['/series'], links: [
-    ['All writing', '/writing', 'Essays and analysis, newest first'],
-    ['Browse by topic', '/topics', 'Careers, AI, learning and better decisions'],
-    ['Series', '/series', 'Multi-part reading, in order'],
-  ] },
+  ...areas.map(area => ({ label: area.label, id: area.slug, also: area.also,
+    links: area.links.map(({ label, href, note }): MenuLink => [label, href, note]) })),
   { label: 'Books', href: '/books' },
-  { label: 'Projects', id: 'projects', links: [
-    ['Human Advantage', '/human-advantage', 'A project on the capabilities AI can’t replace'],
-    ['Understand the World', '/world', 'Lessons and tools on economics, money and technology'],
-    ['AI Economics', '/ai-economics', 'The costs, investments and markets behind AI'],
-    ['Career Intelligence', '/careers', 'Coming soon — new career resources in development'],
+  { label: 'About', id: 'about', links: [
+    ['About Sriram', '/about', 'The person behind the publication'],
+    ['Editorial standards', '/editorial-notes', 'How the writing is researched and corrected'],
+    ['Contact', '/contact', 'Questions, ideas and corrections'],
+    ...(ventures.ainternals.url ? [[`${ventures.ainternals.name} ↗`, ventures.ainternals.url, ventures.ainternals.role] as MenuLink] : []),
   ] },
-  { label: 'About', href: '/about' },
 ];
+const isExternal = (href: string) => /^https?:\/\//.test(href);
 
 export function BrandLockup({ light = false }: { light?: boolean }) {
   return <>
@@ -85,7 +83,9 @@ export function SiteHeader() {
             }}>
               <button type="button" className="nav-learn-toggle" data-active={active} aria-expanded={expanded} aria-controls={`primary-${item.id}-links`} onClick={() => setOpenMenu(value => value === item.id ? null : item.id)}>{item.label} <span aria-hidden="true" /></button>
               <ul id={`primary-${item.id}-links`} className="nav-learn-links" hidden={!expanded}>
-                {item.links.map(([label, href, note]) => <li key={href}><Link href={href} aria-current={isActive(href) ? 'page' : undefined} onClick={closeNavigation}>{label}{note && <small>{note}</small>}</Link></li>)}
+                {item.links.map(([label, href, note]) => <li key={href}>{isExternal(href)
+                  ? <a href={href} rel="noopener" onClick={closeNavigation}>{label}{note && <small>{note}</small>}</a>
+                  : <Link href={href} aria-current={isActive(href) ? 'page' : undefined} onClick={closeNavigation}>{label}{note && <small>{note}</small>}</Link>}</li>)}
               </ul>
             </div>;
           })}

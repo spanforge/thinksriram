@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { articleBlocks, Markdown } from '@/components/Markdown';
 import { ArticleToc, ReadingProgress } from '@/components/ReadingProgress';
+import { AdoptrivoInvite } from '@/components/AdoptrivoInvite';
 import { formatDate } from '@/lib/content';
 import { authorName, base } from '@/lib/site';
 import {
@@ -207,6 +208,7 @@ function Article({ entry, entries }: { entry: Entry; entries: Entry[] }) {
     {headings.length >= 3 && <ArticleToc headings={headings} />}
     <div className="article-body"><Markdown blocks={blocks} /></div>
     <footer className="aie-article-foot">
+      {[primary, ...secondary].some(pillar => pillar.slug === 'business-models') && <AdoptrivoInvite eyebrow="Spotted an opportunity?" lead="If one of these problems looks like a business you could build, I’d be glad to test the idea with you." />}
       <p className="aie-also">Subjects: {[primary, ...secondary].map((pillar, index) => <span key={pillar.id}>{index > 0 && ', '}<Link href={pillarHref(pillar)}>{pillar.label}</Link></span>)}</p>
       {related.length > 0 && <section className="related-writing"><h2>Related in AI Economics</h2>
         <ul>{related.map(item => <li key={item.id}><Link href={entryHref(item)}>{item.title}</Link>{item.deck && <p>{item.deck}</p>}</li>)}</ul></section>}
@@ -294,6 +296,7 @@ function TopicPage({ pillar, entries }: { pillar: Pillar; entries: Entry[] }) {
   return <>
     {primary.length > 0 && <section><h2 className="aie-subhead">Focused on this subject</h2><div className="aie-list">{primary.map(entry => <EntryCard key={entry.id} entry={entry} />)}</div></section>}
     {touching.length > 0 && <section><h2 className="aie-subhead">Also relevant</h2><div className="aie-list">{touching.map(entry => <EntryCard key={entry.id} entry={entry} />)}</div></section>}
+    {pillar.slug === 'business-models' && <AdoptrivoInvite eyebrow="Thinking of building in the AI economy?" lead="Start with the customer’s problem, not the market’s growth rate. I can help you work out which problem is worth solving." />}
     <p className="aie-links"><Link href={`${root}/topics`}>All subjects</Link></p>
   </>;
 }

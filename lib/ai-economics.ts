@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import registerData from '@/content/ai-economics/register.json';
+import { ventures } from '@/lib/areas';
 
 /*
   AI Economics hub (spec V1.0). Knowledge lives here; tools and commercial
@@ -12,8 +13,8 @@ export const aiEconomicsPath = '/ai-economics';
 export const aiEconomicsTitle = 'AI Economics';
 export const aiEconomicsTagline = 'Understand the economics behind artificial intelligence.';
 export const aiEconomicsIntro = 'Explore costs, investments, technologies, markets and business forces shaping the AI economy. Independent research, free education, practical understanding.';
-/** Contextual link to AInternals tools. Left unset until the destination is confirmed; nothing renders while null. */
-export const ainternalsUrl: string | null = null;
+/** Contextual link to AInternals tools; set in lib/areas.ts. Nothing renders while null. */
+export const ainternalsUrl = ventures.ainternals.url;
 export const editorialThreshold = 112;
 
 export const pillars = [

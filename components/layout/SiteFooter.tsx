@@ -1,12 +1,16 @@
 import Link from 'next/link';
 import { site } from '@/lib/site';
+import { areas, ventures } from '@/lib/areas';
 import { publication } from '@/lib/publication';
 import { BrandLockup } from '@/components/layout/SiteHeader';
 
-const columns: { title: string; links: [string, string, boolean?][] }[] = [
-  { title: 'Read', links: [['Start Here', '/start-here'], ['Writing', '/writing'], ['Topics', '/topics'], ['Series', '/series'], ['Books', '/books']] },
-  { title: 'Projects', links: [['Human Advantage', '/human-advantage'], ['Understand the World', '/world'], ['AI Economics', '/ai-economics'],['Career Intelligence (coming soon)', '/careers']] },
-  { title: 'About', links: [['About Sriram', '/about'], ['Editorial notes', '/editorial-notes'], ['Contact', '/contact'], ['Privacy', '/privacy']] },
+const [life, ...others] = areas;
+const columns: { title: string; links: [string, string][] }[] = [
+  { title: 'Read', links: [['Start Here', '/start-here'], ['All writing', '/writing'], ['Topics', '/topics'], ['Series', '/series'], ['Books', '/books']] },
+  { title: life.label, links: [...life.links.filter(link => link.href !== '/writing').map(link => [link.label, link.href] as [string, string]), ['Career Intelligence (coming soon)', '/careers']] },
+  ...others.map(area => ({ title: area.label, links: area.links.map(link => [link.label, link.href] as [string, string]) })),
+  { title: 'About', links: [['About Sriram', '/about'], ['Editorial standards', '/editorial-notes'], ['Contact', '/contact'], ['Privacy', '/privacy'],
+    ...(ventures.ainternals.url ? [[`${ventures.ainternals.name} ↗`, ventures.ainternals.url] as [string, string]] : [])] },
 ];
 
 export function SiteFooter() {
@@ -18,7 +22,7 @@ export function SiteFooter() {
       </div>
       {columns.map(column => <nav className="footer-col" key={column.title} aria-label={`Footer: ${column.title}`}>
         <h2>{column.title}</h2>
-        <ul>{column.links.map(([label, href]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
+        <ul>{column.links.map(([label, href]) => <li key={href}>{/^https?:/.test(href) ? <a href={href} rel="noopener">{label}</a> : <Link href={href}>{label}</Link>}</li>)}</ul>
       </nav>)}
     </div>
     <div className="footer-bottom">

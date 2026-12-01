@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { editorialArticles, latestThinking, pillars, publication } from '@/lib/publication';
+import { editorialArticles, latestThinking, publication } from '@/lib/publication';
+import { areas, ventures } from '@/lib/areas';
 import { EditorialCards } from '@/components/EditorialCards';
 import { NewsletterSignup } from '@/components/NewsletterSignup';
 import { BookCover } from '@/components/BookReader';
@@ -40,14 +41,20 @@ export default function Home() {
     </div></section>
     <div className="shell">
       <section className="publication-section"><div className="section-heading"><h2>Latest Thinking</h2><Link href="/writing">All writing →</Link></div><EditorialCards articles={latest.filter(article => article !== featured)} /></section>
-      <section className="publication-section"><div className="section-heading"><h2>Explore What Matters</h2><Link href="/topics">All topics →</Link></div>
-        <div className="pillar-grid">{pillars.slice(0, 4).map(pillar => <article className="pillar-card" key={pillar.slug}><div><h3><Link href={'/topics/' + pillar.slug}>{pillar.label}</Link></h3><p>{pillar.description}</p></div></article>)}</div>
+      <section className="publication-section" aria-labelledby="explore-heading"><div className="section-heading"><h2 id="explore-heading">Explore What Matters</h2><Link href="/topics">All topics →</Link></div>
+        <div className="area-doors">{areas.map(area => <article className="area-door" key={area.slug}>
+          <p className="eyebrow">{area.label}</p>
+          <h3>{area.promise}</h3>
+          <p>{area.description}</p>
+          <ul>{area.links.filter(link => link.href !== '/writing').map(link => <li key={link.href}>{/^https?:/.test(link.href)
+            ? <a href={link.href} rel="noopener">{link.label}</a> : <Link href={link.href}>{link.label}</Link>}</li>)}</ul>
+        </article>)}</div>
       </section>
       <section className="publication-section founder-note"><div><p className="eyebrow">THE PERSON BEHIND THE PUBLICATION</p><h2>A Note from Sriram</h2></div><div>
         <p>I have spent nearly three decades working across technology, business, and professional capability development.</p>
         <p>Through Think Sriram, I explore questions about the future of careers, the impact of technology, lifelong learning, economics, and the decisions that shape our lives.</p>
         <p>My aim is to make complex developments easier to understand, challenge assumptions, and share perspectives that help people think more independently about their futures.</p>
-        <p>Think Sriram is an independent personal publication.</p><Link href="/about">More About Sriram →</Link>
+        <p>Think Sriram is an independent personal publication. My work with founders on product ideas and adoption happens separately, through <a href={ventures.adoptrivo.url} rel="noopener">{ventures.adoptrivo.name}</a>.</p><Link href="/about">More About Sriram →</Link>
       </div></section>
       <NewsletterSignup id="home-subscribe" />
     </div>

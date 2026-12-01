@@ -21,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: base + '/books' },
     ...books.flatMap(book => [bookPath(book), ...book.sections.map(section => bookPath(book, section.slug))]).map(path => ({ url: base + path })),
     ...pillars.map(p => ({ url: base + '/topics/' + p.slug })),
-    ...['', '/start-here', '/writing', '/topics', '/careers', ...(reading.length ? ['/reading'] : []), '/about', '/contact', '/privacy', '/editorial-notes', '/series'].map(p => ({ url: base + p })),
+    ...['', '/start-here', '/innovation-and-adoption', '/writing', '/topics', '/careers', ...(reading.length ? ['/reading'] : []), '/about', '/contact', '/privacy', '/editorial-notes', '/series'].map(p => ({ url: base + p })),
     ...[...new Set(posts.map(p => p.series).filter((name): name is string => !!name))].map(name => ({ url: base + '/series/' + seriesSlug(name) })),
     ...posts.map(p => ({ url: base + contentHref(p), lastModified: new Date(p.updatedAt || p.publishedAt) })),
     ...topics.filter(t => posts.some(p => topicFor(p).slug === t.slug)).map(t => ({ url: base + '/topics/' + t.slug })),
