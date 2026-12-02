@@ -157,3 +157,4 @@ backups/
 /content/Understand_the_World_Spec_V1.0 (1).md
 !/content/world/**/*.md
 !/content/ai-economics/**/*.md
+!/content/learn/**/*.md
