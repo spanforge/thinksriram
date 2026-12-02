@@ -28,3 +28,56 @@ This handbook is for HR, finance, sales, marketing, operations, legal and people
 Never paste passwords or access tokens. Anonymisation may not prevent re-identification. Check retention, training, sharing, connectors and geographic processing with IT.
 
 Classifying information is a decision aid, not permission by itself.
+
+## Practise this
+
+Try these after reading. Attempt each exercise before you read the model answer, and use only fictional or public information.
+
+### Day 2 — First chat
+
+**Learning objective:** A first prompt needs a clear task and safe input.
+
+**Worked concept:** A welcome note can be warm without mentioning a start date.
+
+**Practice:** Draft a two-line welcome for fictional employee Sam; start date unknown.
+
+**Reflection:** Which missing fact would change the welcome?
+
+::answer Model answer
+Welcome to the team, Sam. We look forward to working with you. No invented date.
+::
+
+### Day 5 — Data safety
+
+**Learning objective:** Classification precedes tool use.
+
+**Worked concept:** An employee salary file is restricted even if names are removed but people remain identifiable.
+
+**Practice:** Classify public article, salary list and internal policy.
+
+**Reflection:** Can public information still have usage restrictions?
+
+::answer Model answer
+Public/synthetic, restricted, internal; approval still required.
+::
+
+### Day 28 — Personal checklist
+
+**Learning objective:** A personal checklist complements organisational policy.
+
+**Worked concept:** Personal rules cannot override organisational policy.
+
+**Practice:** Approved fictional enterprise assistant; restricted data prohibited. Write rules.
+
+**Reflection:** Who can authorise an exception?
+
+::answer Model answer
+Use synthetic/public data; internal only if approved; no restricted data; verify outputs.
+::
+
+### Prompts to try
+
+- Write a two-line acknowledgment email confirming receipt of [document/request]. Acknowledge receipt only; avoid implying approval.
+- Explain [concept/term] in plain language, as if to someone with no technical background. Use one analogy and explain its limits.
+
+More in [100 ready-to-use prompts](/learn/ai/literacy/100-prompts).

@@ -2,12 +2,16 @@
 import { renderMarkdown } from "@/lib/markdown";
 
 function Inline({ text }: { text: string }) {
-  return <>{text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\(https?:\/\/[^\s)]+\)|\x60[^\x60]+\x60)/g).map((part, index) => {
+  return <>{text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\((?:https?:\/\/|\/)[^\s)]+\)|\x60[^\x60]+\x60)/g).map((part, index) => {
     if (part.startsWith("**")) return <strong key={index}>{part.slice(2, -2)}</strong>;
     if (part.startsWith("*") && part.endsWith("*")) return <em key={index}>{part.slice(1, -1)}</em>;
     if (part.startsWith("`")) return <code key={index}>{part.slice(1, -1)}</code>;
-    const link = part.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
-    return link ? <a key={index} href={link[2]} rel="noopener noreferrer">{link[1]}</a> : <Fragment key={index}>{part}</Fragment>;
+    // External links (https://…) and links within this site (/path#anchor).
+    const link = part.match(/^\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s)]+)\)$/);
+    if (!link) return <Fragment key={index}>{part}</Fragment>;
+    return link[2].startsWith("/")
+      ? <a key={index} href={link[2]}>{link[1]}</a>
+      : <a key={index} href={link[2]} rel="noopener noreferrer">{link[1]}</a>;
   })}</>;
 }
 
@@ -58,6 +62,13 @@ export function Markdown({ blocks }: { blocks: ReturnType<typeof articleBlocks> 
     if (block.type === "quote") return <blockquote key={index}>{text}</blockquote>;
     if (block.type === "verse") return <div className="verse-block" key={index}>{block.text}</div>;
     if (block.type === "steps") return <Steps key={index} text={block.text} />;
+    if (block.type === "answer") {
+      const [label, ...lines] = block.text.split("\n");
+      return <details className="answer-reveal" key={index}>
+        <summary>Show {(label || "answer").toLowerCase()}</summary>
+        {lines.map((line, lineIndex) => <p key={lineIndex}><Inline text={line} /></p>)}
+      </details>;
+    }
     if (block.type === "ol" || block.type === "ul") {
       const items = block.text.split("\n").map((line, itemIndex) => <li key={itemIndex}><Inline text={line.replace(/^(?:\d+\.|[-*])\s+/, "")} /></li>);
       return block.type === "ol" ? <ol key={index} start={Number(block.text.match(/^\d+/)![0])}>{items}</ol> : <ul key={index}>{items}</ul>;

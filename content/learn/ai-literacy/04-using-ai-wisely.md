@@ -80,3 +80,83 @@ AI counterargument
 Evidence check
 Own decision
 ::
+
+## Practise this
+
+Try these after reading. Attempt each exercise before you read the model answer, and use only fictional or public information.
+
+### Day 16 — Claude
+
+**Learning objective:** Document comparison must preserve status.
+
+**Worked concept:** A draft is not an approved replacement.
+
+**Practice:** Old policy 3 office days; draft 2, approval pending. Compare.
+
+**Reflection:** What would make the proposed policy operative?
+
+::answer Model answer
+Proposed reduction one day; current policy remains until approved.
+::
+
+### Day 17 — Gemini
+
+**Worked failure:** an AI answer states growth is 16.7% because it divides the increase of 20 by February’s 120. For growth from January, the baseline is 100: (120 − 100) / 100 × 100 = 20%. The 16.7% figure answers a different question. Label the denominator before accepting any growth percentage.
+
+**Learning objective:** Check numerical outputs independently.
+
+**Worked concept:** Growth is change divided by the original value.
+
+**Practice:** January 100 orders, February 120. Calculate change.
+
+**Reflection:** Why is January the denominator?
+
+::answer Model answer
+20 orders, 20%; cause unknown.
+::
+
+### Day 21 — Compare tools
+
+**Learning objective:** Compare tools on the same task.
+
+**Worked concept:** Use identical inputs and acceptance criteria for a fair comparison.
+
+**Practice:** 100 orders January, 120 February; cause unknown. Try two approved tools.
+
+**Reflection:** Would the faster answer still win after review?
+
+::answer Model answer
+Both should return +20%; choose by accuracy, review effort and safety, not brand.
+::
+
+### Day 23 — Numbers
+
+**Learning objective:** Revenue growth is not profit growth.
+
+**Worked concept:** A margin rising from 20% to 25% rises five percentage points.
+
+**Practice:** Revenue 100 to 120; costs 80 to 90. Compute profit and margins.
+
+**Reflection:** Why are percentage points different from percent change?
+
+::answer Model answer
+Profit 20 to 30 (+50%); margins 20% to 25% (+5 percentage points); revenue +20%.
+::
+
+### Try it in a real tool
+
+Each walkthrough gives you practice material, the mistake to watch for and a sample answer.
+
+- [Claude — Compare policy text](/learn/ai/literacy/try-six-ai-tools#section-claude-compare-policy-text) — guided lab
+- [Gemini — Explain spreadsheet changes](/learn/ai/literacy/try-six-ai-tools#section-gemini-explain-spreadsheet-changes) — guided lab
+- [Policy comparison — Claude](/learn/ai/literacy/workplace-projects#section-policy-comparison-claude) — workplace project
+- [Regional performance — Gemini](/learn/ai/literacy/workplace-projects#section-regional-performance-gemini) — workplace project
+
+### Prompts to try
+
+- Check this document for inconsistent numbers or dates and list anything that doesn't match: [paste document]. Quote both conflicting values and their locations.
+- Summarise the key changes between this month's numbers and last month's: [paste data]. Show absolute and percentage changes with denominators.
+- Give me a simple pros-and-cons table for choosing between [Option A] and [Option B]. Compare using explicit criteria and mark unknowns.
+- Help me think through this decision: what do I know, what don't I know, what's reversible. Separate known facts, uncertainties and reversible steps.
+
+More in [100 ready-to-use prompts](/learn/ai/literacy/100-prompts).

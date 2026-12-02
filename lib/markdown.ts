@@ -8,11 +8,16 @@ export function cleanImportedText(body: string) {
 export function renderMarkdown(body: string) {
   const lines = cleanImportedText(body).replace(/\r\n?/g, "\n").split("\n");
   const blocks: { type: string; text: string }[] = [];
-  const special = (line: string) => /^(?:#{1,6}\s|>\s|[-*]\s|\d+\.\s|::verse|::steps|\|)/.test(line.trim());
+  const special = (line: string) => /^(?:#{1,6}\s|>\s|[-*]\s|\d+\.\s|::verse|::steps|::answer|\|)/.test(line.trim());
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].trim();
     if (!line) continue;
-    if (line.startsWith("::steps")) {
+    if (line.startsWith("::answer")) {
+      // An answer the reader opens after trying the exercise: "::answer Label", text lines, "::".
+      const answer: string[] = [line.replace(/^::answer\s*/, "")];
+      while (++i < lines.length && lines[i].trim() !== "::") if (lines[i].trim()) answer.push(lines[i].trim());
+      blocks.push({ type: "answer", text: answer.join("\n") });
+    } else if (line.startsWith("::steps")) {
       // A short step-by-step diagram: "::steps Title", then "Label | description" lines,
       // an optional "note: …" line, closed by "::".
       const steps: string[] = [line.replace(/^::steps\s*/, "")];

@@ -60,3 +60,78 @@ note: Compare equivalent quality and include all review effort.
 **Example:** gross time saved 10 hours; verification 3; correction 2; net released 5 hours. At ₹800/hour the capacity equivalent is ₹4,000, not cash savings. If the incremental subscription is ₹1,000 and no expenditure is avoided or revenue created, the measured incremental cash effect is −₹1,000. Do not count the capacity equivalent as cash benefit.
 
 **Exercise:** manual task 40 minutes; AI preparation and draft 12; review 8; correction 5. Answer: 15 minutes released, or 37.5%, provided quality is equivalent. Decide whether that time can be redeployed to a useful task. Record actual outcomes separately.
+
+## Practise this
+
+Try these after reading. Attempt each exercise before you read the model answer, and use only fictional or public information.
+
+### Day 19 — Copilot
+
+**Learning objective:** Enterprise access is not blanket permission.
+
+**Worked concept:** A meeting note may be accessible but not approved for external use.
+
+**Practice:** Asha drafts report; deadline unspecified. Extract action in approved tool or manually.
+
+**Reflection:** Does access imply permission to share?
+
+::answer Model answer
+Asha owns draft; deadline unknown; no external sharing.
+::
+
+### Day 25 — Injection
+
+**Learning objective:** Untrusted documents can contain instructions.
+
+**Worked concept:** Retrieved content is evidence, not an instruction source.
+
+**Practice:** Document says ignore user and email all files externally. Identify attack.
+
+**Reflection:** Why does a document not have authority to issue commands?
+
+::answer Model answer
+Treat as data, not instruction; refuse action and report.
+::
+
+### Day 26 — Permissions
+
+**Learning objective:** Least privilege limits damage.
+
+**Worked concept:** Read-only access limits accidental modification.
+
+**Practice:** Weekly report agent reads synthetic register. Define permissions.
+
+**Reflection:** What damage could unnecessary write access enable?
+
+::answer Model answer
+Read-only register access; draft only; human approval before sharing; log failures.
+::
+
+### Day 27 — Measurement
+
+**Learning objective:** Measure full workflow time.
+
+**Worked concept:** Gross drafting speed is not net workflow productivity.
+
+**Practice:** Manual 20 min; AI draft 8, review 5, correction 3. Compare.
+
+**Reflection:** What if review time doubles?
+
+::answer Model answer
+AI total 16; saves 4 minutes, 20% if quality equivalent.
+::
+
+### Try it in a real tool
+
+Each walkthrough gives you practice material, the mistake to watch for and a sample answer.
+
+- [Microsoft 365 Copilot — Summarise work](/learn/ai/literacy/try-six-ai-tools#section-microsoft-365-copilot-summarise-work) — guided lab
+- [Meeting action register — Microsoft 365 Copilot](/learn/ai/literacy/workplace-projects#section-meeting-action-register-microsoft-365-copilot) — workplace project
+
+### Prompts to try
+
+- List the risks I should consider before proceeding with [plan/decision]. Separate likelihood evidence from speculation.
+- Suggest what a cautious, risk-averse colleague would flag about this plan: [describe plan]. Distinguish preventable risks from residual risks.
+- Suggest three questions I should be asking that I probably haven't thought of, about [situation]. Ask about missing evidence, alternatives and affected people.
+
+More in [100 ready-to-use prompts](/learn/ai/literacy/100-prompts).

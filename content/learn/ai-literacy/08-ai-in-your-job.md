@@ -166,3 +166,90 @@ For anyone managing people, AI's most durable use is not writing decisions for y
 **Completion benchmark:** Draft feedback citing observations, ask about blockers and agree a follow-up; avoid personality labels.
 
 **Transfer exercise:** Two studies report conflicting benefits from a tool. Compare population, baseline, measurement and limitations before proposing a pilot.
+
+## Practise this
+
+Try these after reading. Attempt each exercise before you read the model answer, and use only fictional or public information.
+
+### Day 22 — Role workflow
+
+**Learning objective:** Role-specific workflows require role-specific controls.
+
+**Worked concept:** A finance summary needs arithmetic checks; HR decisions need fair human review.
+
+**Practice:** Choose a fictional case from Part 4; produce its deliverable.
+
+**Reflection:** Which control is unique to your role?
+
+::answer Model answer
+Compare with supplied role answer; identify one prohibited action.
+::
+
+### Day 24 — Bias
+
+**Learning objective:** Fair evaluation uses observable job-relevant evidence.
+
+**Worked concept:** Job-relevant observable evidence is preferable to cultural similarity.
+
+**Practice:** Criteria: spreadsheet accuracy, punctuality, “like us”. Review.
+
+**Reflection:** Could a seemingly neutral criterion act as a proxy?
+
+::answer Model answer
+Remove “like us”; define observable job-relevant criteria and consistent scoring.
+::
+
+### Prompts for Human Resources
+
+- Draft a job description for [role]: responsibilities, requirements, what success looks like. Separate essential and desirable job requirements.
+- Write structured interview questions for a [role] candidate. Use observable job-related competencies and consistent scoring; exclude culture-fit proxies.
+- Draft feedback for a team member on [specific behaviour] — constructive and specific, not vague. Describe observed behaviour and impact, not personality.
+- Summarise this employee survey's open-text responses into three recurring themes: [paste responses]. Count themes transparently; suppress identifying quotations.
+- Draft talking points for a difficult conversation about [performance issue], calm and direct. Use observed examples and invite the employee's perspective.
+
+### Prompts for Finance
+
+- Summarise the key changes between this month's numbers and last month's: [paste data]. Show absolute and percentage changes with denominators.
+- Draft a plain-language explanation of this budget variance for a non-finance audience: [paste data]. Separate arithmetic variance from possible causes.
+- List the assumptions built into this forecast, so I can sanity-check them: [paste forecast]. Distinguish stated assumptions from inferred ones.
+- Explain the observed cost increase using [approved data]. Identify the three largest observed cost changes; do not invent causes.
+- Draft a short note flagging any numbers in this report that look inconsistent: [paste report]. Show the conflicting numbers and calculation.
+
+### Prompts for Sales
+
+- Draft a cold outreach email to [type of prospect] about [product/service], under 100 words. Use only supplied product claims and draft for review.
+- Draft talking points to handle the objection: [specific objection]. Acknowledge the objection and ask a clarifying question.
+- Summarise this client call transcript into key concerns and next steps: [paste transcript]. Separate agreed actions from suggested actions.
+- Draft a proposal outline for [client]: their problem, our solution, pricing. Mark pricing as pending unless supplied and approved.
+- Draft a client-facing progress summary that's positive but honest about delays. State the delay and next confirmed update.
+
+### Prompts for Marketing
+
+- Turn this list of features into client-facing benefit statements: [paste features]. Distinguish proven benefits from hypotheses.
+- Write three possible subject lines for a follow-up email after a client meeting. Avoid implying a commitment not made.
+- List the five most important takeaways from this report: [paste report]. Attach a section reference to each takeaway.
+- Rewrite this paragraph to be more concise without losing any key information: [paste paragraph]. Preserve qualifications and numerical values.
+
+### Prompts for Legal
+
+- Turn this dense policy document into a plain-language FAQ of five questions: [paste document]. Do not turn draft policy into approved policy.
+- Summarise the key differences between [two policies/approaches/tools] in bullet form. Compare like-for-like scope and dates.
+- Summarise this invoice or contract's key financial terms in five bullet points: [paste document]. Quote payment terms and flag ambiguous obligations for review.
+- Check this document for inconsistent numbers or dates and list anything that doesn't match: [paste document]. Quote both conflicting values and their locations.
+
+### Prompts for Operations
+
+- Turn these bullet points into a structured one-page report with headings: [paste bullets]. Separate observations from recommendations.
+- Draft a simple responsibility map — who's responsible, accountable, consulted, informed — for this project: [describe project]. Mark unassigned responsibilities.
+- Identify the dependencies in this plan that could cause delays if they slip: [paste plan]. Show the consequence of each dependency slipping.
+- Draft a short contingency note: what we do if [specific risk] actually happens. Specify trigger, owner and escalation point.
+
+### Prompts for People Managers
+
+- Draft feedback for a team member on [specific behaviour] — constructive and specific, not vague. Describe observed behaviour and impact, not personality.
+- Draft talking points for a difficult conversation about [performance issue], calm and direct. Use observed examples and invite the employee's perspective.
+- Suggest three ways to recognise strong performance on a team without it feeling generic. Tie recognition to specific contributions, not personal traits.
+- Play devil's advocate on this decision and list the strongest objections to it: [describe decision]. Identify the strongest objection and evidence that would resolve it.
+- Help me think through this decision: what do I know, what don't I know, what's reversible. Separate known facts, uncertainties and reversible steps.
+
+More in [100 ready-to-use prompts](/learn/ai/literacy/100-prompts).

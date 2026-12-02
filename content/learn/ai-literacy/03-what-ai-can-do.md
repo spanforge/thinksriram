@@ -66,3 +66,66 @@ note: Design for duplicate triggers and failed connections.
 ## India and workforce implications
 
 Adoption and job consequences vary by organisation and role. Automation may change tasks, eliminate roles or create new ones. Check applicable data protection requirements with your privacy or legal team; this handbook is not legal guidance. Begin with low-risk work and measure quality, rework and time, not just output volume.
+
+## Practise this
+
+Try these after reading. Attempt each exercise before you read the model answer, and use only fictional or public information.
+
+### Day 7 — Agents
+
+**Learning objective:** An agent can act through tools; permission is not judgment.
+
+**Worked concept:** A draft-only assistant cannot send until a separate authorised action occurs.
+
+**Practice:** Design draft-and-send workflow for fictional client.
+
+**Reflection:** What should happen when approval is refused?
+
+::answer Model answer
+Draft, check, obtain human approval, then send only if authorised.
+::
+
+### Day 18 — NotebookLM
+
+**Learning objective:** Grounded research still needs source checks.
+
+**Worked concept:** Source-grounded answers still depend on source completeness.
+
+**Practice:** Note A pilot Monday; B budget pending. Summarise.
+
+**Reflection:** What happens if the budget note is missing?
+
+::answer Model answer
+Pilot Monday [A]; budget unresolved [B].
+::
+
+### Day 20 — Perplexity
+
+**Learning objective:** Distinguish primary guidance from legal requirements.
+
+**Worked concept:** Voluntary guidance and an employer rule can coexist.
+
+**Practice:** Find official NIST AI RMF page and check its status.
+
+**Reflection:** Why is a search snippet insufficient?
+
+::answer Model answer
+Voluntary guidance; retain exact source passage. If offline, mark verification pending.
+::
+
+### Try it in a real tool
+
+Each walkthrough gives you practice material, the mistake to watch for and a sample answer.
+
+- [NotebookLM — Source-grounded research](/learn/ai/literacy/try-six-ai-tools#section-notebooklm-source-grounded-research) — guided lab
+- [Perplexity — Research a public fact](/learn/ai/literacy/try-six-ai-tools#section-perplexity-research-a-public-fact) — guided lab
+- [Evidence brief — NotebookLM](/learn/ai/literacy/workplace-projects#section-evidence-brief-notebooklm) — workplace project
+- [Public research brief — Perplexity](/learn/ai/literacy/workplace-projects#section-public-research-brief-perplexity) — workplace project
+
+### Prompts to try
+
+- Give me a one-page briefing on [topic]: background, current state, open questions. Use dated primary sources and flag conflicting evidence.
+- Summarise this article and flag anything that seems like opinion rather than fact: [paste article]. Separate reported facts, interpretation and opinion.
+- Extract every specific number, date, and figure mentioned in this document, as a list: [paste document]. Include units and page or section locations.
+
+More in [100 ready-to-use prompts](/learn/ai/literacy/100-prompts).

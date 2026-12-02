@@ -155,6 +155,15 @@ def bold_label(text):
     return text
 
 
+# Answers to exercises are closed by default so readers try first ("Show model answer").
+ANSWER_LABELS = ('Model answer', 'Beginner sample answer', 'Sample output', 'Worked deliverable', 'Follow-up message')
+
+
+def hide_answer(text):
+    m = re.match(r'^\*\*(' + '|'.join(ANSWER_LABELS) + r'):\*\* (.+)$', text, re.S)
+    return f'::answer {m.group(1)}\n{m.group(2)}\n::' if m else text
+
+
 def paragraphs(text):
     return [p.strip() for p in text.split('\n') if p.strip()]
 
@@ -199,7 +208,7 @@ def render(blocks, *, h3='###', bullets=False, list_numbers=False):
                 elif list_numbers and re.match(r'^\d+\.\s', p):
                     chunks.append(p)
                 else:
-                    chunks.append(bold_label(p))
+                    chunks.append(hide_answer(bold_label(p)))
         i += 1
     # Consecutive list items must sit on adjacent lines to form one list.
     out = []
@@ -413,7 +422,81 @@ def build(sec):
             '\n'.join(refs)]
     lessons.append(('sources', 'Sources and further reading',
                     'Where the facts in this guide come from, for further reading.', body))
+    add_practice(lessons)
     return lessons
+
+# ---------------------------------------------------------------- practice inside each lesson
+
+COURSE = '/learn/ai/literacy'
+# Topic lesson -> matching 30-day exercises, tool labs, projects and prompts (by number).
+# Labs and projects are linked (they are long walkthroughs); exercises and prompts are repeated in full.
+PRACTICE = {
+    'before-you-start': {'days': [2, 5, 28], 'prompts': [2, 22]},
+    'how-ai-works': {'days': [1, 3, 4, 6], 'prompts': [22, 83, 88]},
+    'what-ai-can-do': {'days': [7, 18, 20], 'labs': ['NotebookLM — Source-grounded research', 'Perplexity — Research a public fact'],
+                       'projects': ['Evidence brief — NotebookLM', 'Public research brief — Perplexity'], 'prompts': [29, 25, 30]},
+    'using-ai-wisely': {'days': [16, 17, 21, 23], 'labs': ['Claude — Compare policy text', 'Gemini — Explain spreadsheet changes'],
+                        'projects': ['Policy comparison — Claude', 'Regional performance — Gemini'], 'prompts': [35, 62, 93, 95]},
+    'writing-better-prompts': {'days': [8, 9, 10, 11, 12, 13, 14, 15], 'labs': ['ChatGPT — Draft a client update'],
+                               'projects': ['Client status brief — ChatGPT'], 'prompts': [3, 5, 11, 21, 31, 82]},
+    'ai-in-your-job': {'days': [22, 24], 'by_function': {
+        'Human Resources': [51, 52, 53, 54, 57], 'Finance': [62, 63, 64, 66, 70], 'Sales': [71, 73, 74, 75, 77],
+        'Marketing': [79, 72, 24, 34], 'Legal': [26, 28, 69, 35], 'Operations': [31, 43, 46, 49],
+        'People Managers': [53, 57, 60, 92, 95]}},
+    'staying-safe': {'days': [19, 25, 26, 27], 'labs': ['Microsoft 365 Copilot — Summarise work'],
+                     'projects': ['Meeting action register — Microsoft 365 Copilot'], 'prompts': [42, 94, 97]},
+}
+
+
+def anchor(heading):
+    """Matches the heading ids the site gives h2/h3 (components/Markdown.tsx articleBlocks)."""
+    return 'section-' + re.sub(r'[^\w]+', '-', heading.lower()).strip('-').replace('_', '-')
+
+
+def add_practice(lessons):
+    by_slug = {slug: body for slug, _, _, body in lessons}
+
+    # Days of the 30-day plan: "## Day 08 — Task clarity" followed by its field paragraphs.
+    days, current = {}, None
+    for chunk in by_slug['30-day-plan']:
+        m = re.match(r'^## Day (\d+) — (.+)$', chunk)
+        if m:
+            current = int(m.group(1))
+            days[current] = [f'### Day {current} — {m.group(2)}']
+        elif chunk.startswith('## '):
+            current = None
+        elif current:
+            days[current].append(chunk)
+
+    prompts = {}
+    for chunk in by_slug['100-prompts']:
+        for line in chunk.split('\n'):
+            m = re.match(r'^(\d+)\.\s+(.+)$', line)
+            if m:
+                prompts[int(m.group(1))] = m.group(2)
+    bullets = lambda numbers: '\n'.join(f'- {prompts[n]}' for n in numbers)
+
+    for slug, plan in PRACTICE.items():
+        body = by_slug[slug]
+        body += ['## Practise this',
+                 'Try these after reading. Attempt each exercise before you read the model answer, and use only '
+                 'fictional or public information.']
+        for number in plan['days']:
+            body += days[number]
+        links = [f'- [{lab}]({COURSE}/try-six-ai-tools#{anchor(lab)}) — guided lab' for lab in plan.get('labs', [])]
+        links += [f'- [{project}]({COURSE}/workplace-projects#{anchor(project)}) — workplace project' for project in plan.get('projects', [])]
+        if links:
+            body += ['### Try it in a real tool', 'Each walkthrough gives you practice material, the mistake to watch for and a sample answer.', '\n'.join(links)]
+        if plan.get('prompts'):
+            body += ['### Prompts to try', bullets(plan['prompts']),
+                     f'More in [100 ready-to-use prompts]({COURSE}/100-prompts).']
+        for function, numbers in plan.get('by_function', {}).items():
+            body += [f'### Prompts for {function}', bullets(numbers)]
+        if plan.get('by_function'):
+            body.append(f'More in [100 ready-to-use prompts]({COURSE}/100-prompts).')
+
+    # The reference lessons say where their pieces are also used.
+    by_slug['30-day-plan'].insert(1, 'You can follow the plan day by day here. Each exercise also appears at the end of the lesson it practises, under “Practise this”.')
 
 
 def main():

@@ -309,3 +309,137 @@ Correct | Fix errors and omissions
 Decide | Use, revise or reject
 note: Verification is an independent activity.
 ::
+
+## Practise this
+
+Try these after reading. Attempt each exercise before you read the model answer, and use only fictional or public information.
+
+### Day 8 — Task clarity
+
+**Learning objective:** Specify action and audience.
+
+**Worked concept:** A manager update differs from a customer apology.
+
+**Practice:** Rewrite: write an email about a late report.
+
+**Reflection:** Which ambiguity in the original prompt mattered most?
+
+::answer Model answer
+Draft a brief manager update stating report is late and revised date unknown.
+::
+
+### Day 9 — Context
+
+**Learning objective:** Context reduces guesses.
+
+**Worked concept:** A request can ask to agree a date rather than invent one.
+
+**Practice:** Manager needs extension; date unknown. Draft request.
+
+**Reflection:** When is asking a question better than guessing?
+
+::answer Model answer
+Request extension without inventing a date; ask to agree a revised deadline.
+::
+
+### Day 10 — Format
+
+**Learning objective:** Structured outputs reveal missing fields.
+
+**Worked concept:** A blank owner should remain unknown, not be assigned by inference.
+
+**Practice:** Asha drafts report; review Friday, owner unknown. Create action register.
+
+**Reflection:** Why is a review date not automatically a draft deadline?
+
+::answer Model answer
+Asha: draft, date unknown. Review: owner unknown, Friday.
+::
+
+### Day 11 — Constraints
+
+**Learning objective:** Constraints should be testable.
+
+**Worked concept:** An 80-word limit can be checked independently.
+
+**Practice:** Write delay notice under 80 words; no cause or date supplied.
+
+**Reflection:** Which constraint is easiest to test objectively?
+
+::answer Model answer
+Report delayed; revised timing will be confirmed when available. Count words.
+::
+
+### Day 12 — Iteration
+
+**Learning objective:** Iteration should correct evidence, not merely polish.
+
+**Worked concept:** Replacing “all fine” with two open blockers changes substance.
+
+**Practice:** Weak draft says everything fine; two blockers remain. Revise.
+
+**Reflection:** Did revision improve truth or merely tone?
+
+::answer Model answer
+Two blockers remain; details and resolution dates unknown.
+::
+
+### Day 13 — Sources
+
+**Learning objective:** Citations must support claims.
+
+**Worked concept:** A quotation supports a claim only if the source applies.
+
+**Practice:** Policy requires receipt and manager approval. Extract requirements.
+
+**Reflection:** What if the source is an obsolete policy?
+
+::answer Model answer
+Both receipt and manager approval required; quote supplied sentence.
+::
+
+### Day 14 — Rubric
+
+**Learning objective:** A rubric makes review explicit.
+
+**Worked concept:** A mandatory receipt cannot become optional through paraphrase.
+
+**Practice:** Draft says receipt optional; policy requires receipt and approval. Score and fix.
+
+**Reflection:** Should a polished but inaccurate draft pass?
+
+::answer Model answer
+Accuracy fails; replace with both required. Re-score after correction.
+::
+
+### Day 15 — ChatGPT
+
+**Learning objective:** Drafting is useful when commitments remain bounded.
+
+**Worked concept:** A delay can be acknowledged without committing to an unapproved date.
+
+**Practice:** Iris two weeks late; revised date unapproved. Draft update.
+
+**Reflection:** What information belongs only in the internal register?
+
+::answer Model answer
+Delay two weeks; no confirmed date.
+::
+
+### Try it in a real tool
+
+Each walkthrough gives you practice material, the mistake to watch for and a sample answer.
+
+- [ChatGPT — Draft a client update](/learn/ai/literacy/try-six-ai-tools#section-chatgpt-draft-a-client-update) — guided lab
+- [Client status brief — ChatGPT](/learn/ai/literacy/workplace-projects#section-client-status-brief-chatgpt) — workplace project
+
+### Prompts to try
+
+- Turn these rough notes into a professional email: [paste notes]. Preserve the original request and any stated deadline.
+- Write a status update email to my manager summarising progress on [project] this week. Separate completed work, blockers and next steps.
+- Summarise these meeting notes into five clear action items with owners: [paste notes]. Extract only agreed actions; leave absent owners blank.
+- Summarise this document in 150 words for someone with no background on the topic: [paste document]. Preserve the source's qualifications.
+- Turn these bullet points into a structured one-page report with headings: [paste bullets]. Separate observations from recommendations.
+- Quiz me with five questions to check whether I actually understood this: [paste explanation]. Ask one question at a time; explain mistakes after my answer.
+
+More in [100 ready-to-use prompts](/learn/ai/literacy/100-prompts).

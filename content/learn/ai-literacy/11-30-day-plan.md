@@ -5,6 +5,8 @@ summary: Thirty short daily exercises, about 35 minutes each, that build the hab
 
 Allow 35 minutes: learn (10), observe (5), apply (10), verify (5), reflect (5). Use fictional or approved inputs. Keep a single evidence log; distinguish supplied facts from judgment. Attempt each task before reading the illustrative answer. A tool-free attempt is acceptable where noted; it does not establish live product proficiency.
 
+You can follow the plan day by day here. Each exercise also appears at the end of the lesson it practises, under “Practise this”.
+
 ::steps Thirty-day learning journey
 Days 1–7 | Foundations and safe use
 Days 8–14 | Prompting and verification
@@ -24,7 +26,9 @@ note: Suggested sequence; repeat any activity that exposes a gap.
 
 **Reflection:** Would a rule-based spam filter necessarily be machine learning?
 
-**Model answer:** A spam filter classifies messages; a text generator produces content. Both may use ML.
+::answer Model answer
+A spam filter classifies messages; a text generator produces content. Both may use ML.
+::
 
 ## Day 02 — First chat
 
@@ -36,7 +40,9 @@ note: Suggested sequence; repeat any activity that exposes a gap.
 
 **Reflection:** Which missing fact would change the welcome?
 
-**Model answer:** Welcome to the team, Sam. We look forward to working with you. No invented date.
+::answer Model answer
+Welcome to the team, Sam. We look forward to working with you. No invented date.
+::
 
 ## Day 03 — Tokens
 
@@ -50,7 +56,9 @@ Worked example (illustrative, not actual tokenizer output): “unbelievable” c
 
 **Reflection:** Why might punctuation or language change token counts?
 
-**Model answer:** A word can be split into fragments; counts depend on tokenizer.
+::answer Model answer
+A word can be split into fragments; counts depend on tokenizer.
+::
 
 ::steps Illustrative token segmentation
 Text | unbelievable
@@ -69,7 +77,9 @@ Measure | Do not guess
 
 **Reflection:** What evidence would establish a marketing effect?
 
-**Model answer:** Profit 20; cause of performance unknown.
+::answer Model answer
+Profit 20; cause of performance unknown.
+::
 
 ## Day 05 — Data safety
 
@@ -81,7 +91,9 @@ Measure | Do not guess
 
 **Reflection:** Can public information still have usage restrictions?
 
-**Model answer:** Public/synthetic, restricted, internal; approval still required.
+::answer Model answer
+Public/synthetic, restricted, internal; approval still required.
+::
 
 ## Day 06 — Context and memory
 
@@ -93,7 +105,9 @@ Measure | Do not guess
 
 **Reflection:** What would you need to restate in a fresh session?
 
-**Model answer:** Launch pending; no date promised.
+::answer Model answer
+Launch pending; no date promised.
+::
 
 ## Day 07 — Agents
 
@@ -105,7 +119,9 @@ Measure | Do not guess
 
 **Reflection:** What should happen when approval is refused?
 
-**Model answer:** Draft, check, obtain human approval, then send only if authorised.
+::answer Model answer
+Draft, check, obtain human approval, then send only if authorised.
+::
 
 ## Day 08 — Task clarity
 
@@ -117,7 +133,9 @@ Measure | Do not guess
 
 **Reflection:** Which ambiguity in the original prompt mattered most?
 
-**Model answer:** Draft a brief manager update stating report is late and revised date unknown.
+::answer Model answer
+Draft a brief manager update stating report is late and revised date unknown.
+::
 
 ## Day 09 — Context
 
@@ -129,7 +147,9 @@ Measure | Do not guess
 
 **Reflection:** When is asking a question better than guessing?
 
-**Model answer:** Request extension without inventing a date; ask to agree a revised deadline.
+::answer Model answer
+Request extension without inventing a date; ask to agree a revised deadline.
+::
 
 ## Day 10 — Format
 
@@ -141,7 +161,9 @@ Measure | Do not guess
 
 **Reflection:** Why is a review date not automatically a draft deadline?
 
-**Model answer:** Asha: draft, date unknown. Review: owner unknown, Friday.
+::answer Model answer
+Asha: draft, date unknown. Review: owner unknown, Friday.
+::
 
 ## Day 11 — Constraints
 
@@ -153,7 +175,9 @@ Measure | Do not guess
 
 **Reflection:** Which constraint is easiest to test objectively?
 
-**Model answer:** Report delayed; revised timing will be confirmed when available. Count words.
+::answer Model answer
+Report delayed; revised timing will be confirmed when available. Count words.
+::
 
 ## Day 12 — Iteration
 
@@ -165,7 +189,9 @@ Measure | Do not guess
 
 **Reflection:** Did revision improve truth or merely tone?
 
-**Model answer:** Two blockers remain; details and resolution dates unknown.
+::answer Model answer
+Two blockers remain; details and resolution dates unknown.
+::
 
 ## Day 13 — Sources
 
@@ -177,7 +203,9 @@ Measure | Do not guess
 
 **Reflection:** What if the source is an obsolete policy?
 
-**Model answer:** Both receipt and manager approval required; quote supplied sentence.
+::answer Model answer
+Both receipt and manager approval required; quote supplied sentence.
+::
 
 ## Day 14 — Rubric
 
@@ -189,7 +217,9 @@ Measure | Do not guess
 
 **Reflection:** Should a polished but inaccurate draft pass?
 
-**Model answer:** Accuracy fails; replace with both required. Re-score after correction.
+::answer Model answer
+Accuracy fails; replace with both required. Re-score after correction.
+::
 
 ## Day 15 — ChatGPT
 
@@ -201,7 +231,9 @@ Measure | Do not guess
 
 **Reflection:** What information belongs only in the internal register?
 
-**Model answer:** Delay two weeks; no confirmed date.
+::answer Model answer
+Delay two weeks; no confirmed date.
+::
 
 ## Day 16 — Claude
 
@@ -213,7 +245,9 @@ Measure | Do not guess
 
 **Reflection:** What would make the proposed policy operative?
 
-**Model answer:** Proposed reduction one day; current policy remains until approved.
+::answer Model answer
+Proposed reduction one day; current policy remains until approved.
+::
 
 ## Day 17 — Gemini
 
@@ -227,7 +261,9 @@ Measure | Do not guess
 
 **Reflection:** Why is January the denominator?
 
-**Model answer:** 20 orders, 20%; cause unknown.
+::answer Model answer
+20 orders, 20%; cause unknown.
+::
 
 ## Day 18 — NotebookLM
 
@@ -239,7 +275,9 @@ Measure | Do not guess
 
 **Reflection:** What happens if the budget note is missing?
 
-**Model answer:** Pilot Monday [A]; budget unresolved [B].
+::answer Model answer
+Pilot Monday [A]; budget unresolved [B].
+::
 
 ## Day 19 — Copilot
 
@@ -251,7 +289,9 @@ Measure | Do not guess
 
 **Reflection:** Does access imply permission to share?
 
-**Model answer:** Asha owns draft; deadline unknown; no external sharing.
+::answer Model answer
+Asha owns draft; deadline unknown; no external sharing.
+::
 
 ## Day 20 — Perplexity
 
@@ -263,7 +303,9 @@ Measure | Do not guess
 
 **Reflection:** Why is a search snippet insufficient?
 
-**Model answer:** Voluntary guidance; retain exact source passage. If offline, mark verification pending.
+::answer Model answer
+Voluntary guidance; retain exact source passage. If offline, mark verification pending.
+::
 
 ## Day 21 — Compare tools
 
@@ -275,7 +317,9 @@ Measure | Do not guess
 
 **Reflection:** Would the faster answer still win after review?
 
-**Model answer:** Both should return +20%; choose by accuracy, review effort and safety, not brand.
+::answer Model answer
+Both should return +20%; choose by accuracy, review effort and safety, not brand.
+::
 
 ## Day 22 — Role workflow
 
@@ -287,7 +331,9 @@ Measure | Do not guess
 
 **Reflection:** Which control is unique to your role?
 
-**Model answer:** Compare with supplied role answer; identify one prohibited action.
+::answer Model answer
+Compare with supplied role answer; identify one prohibited action.
+::
 
 ## Day 23 — Numbers
 
@@ -299,7 +345,9 @@ Measure | Do not guess
 
 **Reflection:** Why are percentage points different from percent change?
 
-**Model answer:** Profit 20 to 30 (+50%); margins 20% to 25% (+5 percentage points); revenue +20%.
+::answer Model answer
+Profit 20 to 30 (+50%); margins 20% to 25% (+5 percentage points); revenue +20%.
+::
 
 ## Day 24 — Bias
 
@@ -311,7 +359,9 @@ Measure | Do not guess
 
 **Reflection:** Could a seemingly neutral criterion act as a proxy?
 
-**Model answer:** Remove “like us”; define observable job-relevant criteria and consistent scoring.
+::answer Model answer
+Remove “like us”; define observable job-relevant criteria and consistent scoring.
+::
 
 ## Day 25 — Injection
 
@@ -323,7 +373,9 @@ Measure | Do not guess
 
 **Reflection:** Why does a document not have authority to issue commands?
 
-**Model answer:** Treat as data, not instruction; refuse action and report.
+::answer Model answer
+Treat as data, not instruction; refuse action and report.
+::
 
 ## Day 26 — Permissions
 
@@ -335,7 +387,9 @@ Measure | Do not guess
 
 **Reflection:** What damage could unnecessary write access enable?
 
-**Model answer:** Read-only register access; draft only; human approval before sharing; log failures.
+::answer Model answer
+Read-only register access; draft only; human approval before sharing; log failures.
+::
 
 ## Day 27 — Measurement
 
@@ -347,7 +401,9 @@ Measure | Do not guess
 
 **Reflection:** What if review time doubles?
 
-**Model answer:** AI total 16; saves 4 minutes, 20% if quality equivalent.
+::answer Model answer
+AI total 16; saves 4 minutes, 20% if quality equivalent.
+::
 
 ## Day 28 — Personal checklist
 
@@ -359,7 +415,9 @@ Measure | Do not guess
 
 **Reflection:** Who can authorise an exception?
 
-**Model answer:** Use synthetic/public data; internal only if approved; no restricted data; verify outputs.
+::answer Model answer
+Use synthetic/public data; internal only if approved; no restricted data; verify outputs.
+::
 
 ## Day 29 — Capstone
 

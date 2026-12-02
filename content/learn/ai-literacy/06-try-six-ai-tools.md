@@ -19,13 +19,17 @@ Use fictional data only. Open the official site, sign in if required, confirm av
 
 **Verification and completion:** Remove invented commitments and compare with input.
 
-**Beginner sample answer:** The project is delayed; a revised date has not been approved.
+::answer Beginner sample answer
+The project is delayed; a revised date has not been approved.
+::
 
 ### Intermediate exercise
 
 Draft a client update from: delivery delayed two weeks; revised date unapproved; next review Wednesday.
 
-**Sample output:** Delivery is delayed by two weeks. We will review the schedule Wednesday and confirm a revised date once approved.
+::answer Sample output
+Delivery is delayed by two weeks. We will review the schedule Wednesday and confirm a revised date once approved.
+::
 
 ### Critical evaluation
 
@@ -45,13 +49,17 @@ Reject “delivery confirmed Wednesday”; Wednesday is a review, not delivery. 
 
 **Verification and completion:** Check each quotation and status.
 
-**Beginner sample answer:** The draft proposes two office days instead of three; approval is pending.
+::answer Beginner sample answer
+The draft proposes two office days instead of three; approval is pending.
+::
 
 ### Intermediate exercise
 
 Compare policy A: three office days; B: two days, draft; exception approval unchanged.
 
-**Sample output:** Proposed reduction of one office day; exception approval unchanged; draft not effective.
+::answer Sample output
+Proposed reduction of one office day; exception approval unchanged; draft not effective.
+::
 
 ### Critical evaluation
 
@@ -71,13 +79,17 @@ Reject a claim that exceptions were abolished. Explain the error using the suppl
 
 **Verification and completion:** Recalculate independently; use approved Workspace integration if enabled.
 
-**Beginner sample answer:** Orders increased by 20, or 20%; cause unknown.
+::answer Beginner sample answer
+Orders increased by 20, or 20%; cause unknown.
+::
 
 ### Intermediate exercise
 
 Use fictional sales: North 120 to 150; South 100 to 90. Produce a chart-ready table.
 
-**Sample output:** North +30 (+25%); South −10 (−10%); total 220 to 240 (+9.1%).
+::answer Sample output
+North +30 (+25%); South −10 (−10%); total 220 to 240 (+9.1%).
+::
 
 ### Critical evaluation
 
@@ -97,13 +109,17 @@ Reject an unweighted average of regional growth rates as total growth. Explain t
 
 **Verification and completion:** Open cited passages and check both sources.
 
-**Beginner sample answer:** Pilot starts Monday; budget remains unresolved.
+::answer Beginner sample answer
+Pilot starts Monday; budget remains unresolved.
+::
 
 ### Intermediate exercise
 
 Add two fictional source notes: pilot starts Monday; budget pending; source C says launch conditional on approval.
 
-**Sample output:** Pilot timing stated; launch conditional; budget pending. Cite each note.
+::answer Sample output
+Pilot timing stated; launch conditional; budget pending. Cite each note.
+::
 
 ### Critical evaluation
 
@@ -123,13 +139,17 @@ Reject a claim that launch is unconditional. Explain the error using the supplie
 
 **Verification and completion:** Compare notes; confirm owner and deadline before sharing.
 
-**Beginner sample answer:** Asha drafts the report; deadline unknown.
+::answer Beginner sample answer
+Asha drafts the report; deadline unknown.
+::
 
 ### Intermediate exercise
 
 Use synthetic meeting notes: Asha drafts report; Ravi reviews; deadline not agreed. Produce action register in approved workspace.
 
-**Sample output:** Asha — draft; Ravi — review; both dates unknown.
+::answer Sample output
+Asha — draft; Ravi — review; both dates unknown.
+::
 
 ### Critical evaluation
 
@@ -149,13 +169,17 @@ Reject an invented Friday deadline or sending the register without approval. Exp
 
 **Verification and completion:** Open official source and confirm wording.
 
-**Beginner sample answer:** NIST AI RMF is voluntary risk-management guidance.
+::answer Beginner sample answer
+NIST AI RMF is voluntary risk-management guidance.
+::
 
 ### Intermediate exercise
 
 Research NIST AI RMF and compare with a fictional company policy requiring risk review.
 
-**Sample output:** NIST framework is voluntary guidance; fictional policy imposes internal review. Cite official NIST page.
+::answer Sample output
+NIST framework is voluntary guidance; fictional policy imposes internal review. Cite official NIST page.
+::
 
 ### Critical evaluation
 

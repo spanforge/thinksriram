@@ -84,3 +84,80 @@ Retrieve relevant passages
 Missing passage?
 Flag gap before answering
 ::
+
+## Practise this
+
+Try these after reading. Attempt each exercise before you read the model answer, and use only fictional or public information.
+
+### Day 1 — AI vs ML
+
+**Learning objective:** AI is a broad category; classification and generation are different tasks.
+
+**Worked concept:** A thermostat using a fixed threshold is automation; a learned spam classifier is ML.
+
+**Practice:** Classify a spam filter and a text generator; explain why neither necessarily understands intent.
+
+**Reflection:** Would a rule-based spam filter necessarily be machine learning?
+
+::answer Model answer
+A spam filter classifies messages; a text generator produces content. Both may use ML.
+::
+
+### Day 3 — Tokens
+
+**Learning objective:** Tokens are units of model input and output, not always whole words.
+
+Worked example (illustrative, not actual tokenizer output): “unbelievable” could be segmented as “un” + “believ” + “able”. A different tokenizer may segment it differently.
+
+**Worked concept:** A tokenizer may split unfamiliar words into smaller units; word count is not token count.
+
+**Practice:** Explain why a word may use several tokens; do not claim an exact token count without a tokenizer.
+
+**Reflection:** Why might punctuation or language change token counts?
+
+::answer Model answer
+A word can be split into fragments; counts depend on tokenizer.
+::
+
+::steps Illustrative token segmentation
+Text | unbelievable
+Possible split | un / believ / able
+Tokenizer | Determines the actual split
+Measure | Do not guess
+::
+
+### Day 4 — Hallucinations
+
+**Learning objective:** Plausibility is not proof.
+
+**Worked concept:** A profit calculation establishes a difference, not its cause.
+
+**Practice:** Revenue 100, costs 80. Ask for profit and reject a claim that marketing drove it.
+
+**Reflection:** What evidence would establish a marketing effect?
+
+::answer Model answer
+Profit 20; cause of performance unknown.
+::
+
+### Day 6 — Context and memory
+
+**Learning objective:** Context is current input; memory is a separate product feature.
+
+**Worked concept:** Current input and stored preferences are different mechanisms.
+
+**Practice:** Earlier instruction: no promised dates. Later note: launch pending. Summarise both.
+
+**Reflection:** What would you need to restate in a fresh session?
+
+::answer Model answer
+Launch pending; no date promised.
+::
+
+### Prompts to try
+
+- Explain [concept/term] in plain language, as if to someone with no technical background. Use one analogy and explain its limits.
+- Give me three real-world analogies to help me remember what [concept] means. Explain where each analogy breaks down.
+- Give me a simple mental model to understand [complex topic]. Label simplifications and exceptions.
+
+More in [100 ready-to-use prompts](/learn/ai/literacy/100-prompts).
