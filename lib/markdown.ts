@@ -8,11 +8,17 @@ export function cleanImportedText(body: string) {
 export function renderMarkdown(body: string) {
   const lines = cleanImportedText(body).replace(/\r\n?/g, "\n").split("\n");
   const blocks: { type: string; text: string }[] = [];
-  const special = (line: string) => /^(?:#{1,6}\s|>\s|[-*]\s|\d+\.\s|::verse|\|)/.test(line.trim());
+  const special = (line: string) => /^(?:#{1,6}\s|>\s|[-*]\s|\d+\.\s|::verse|::steps|\|)/.test(line.trim());
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].trim();
     if (!line) continue;
-    if (line === "::verse") {
+    if (line.startsWith("::steps")) {
+      // A short step-by-step diagram: "::steps Title", then "Label | description" lines,
+      // an optional "note: …" line, closed by "::".
+      const steps: string[] = [line.replace(/^::steps\s*/, "")];
+      while (++i < lines.length && lines[i].trim() !== "::") if (lines[i].trim()) steps.push(lines[i].trim());
+      blocks.push({ type: "steps", text: steps.join("\n") });
+    } else if (line === "::verse") {
       const verse: string[] = [];
       while (++i < lines.length && lines[i].trim() !== "::") verse.push(lines[i]);
       blocks.push({ type: "verse", text: verse.join("\n").trim() });

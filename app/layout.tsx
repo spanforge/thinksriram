@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: { siteName: site.title, title: site.title, description: publication.description, type: 'website', locale: 'en_IN', images: [{ url: '/opengraph-image', width: 1200, height: 630 }] },
   twitter: { card: 'summary_large_image', images: ['/opengraph-image'] }
 };
-export const viewport: Viewport = { themeColor: '#faf8f4' };
+export const viewport: Viewport = { themeColor: '#ffffff' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const schema = {

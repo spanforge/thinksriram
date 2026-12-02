@@ -9,9 +9,9 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const { slug } = await params;
   const p = getAllContent().find(p => p.slug === slug);
   if (!p) notFound();
-  return new ImageResponse(<div style={{ background: '#faf8f4', width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: 80, color: '#0e1b2c', borderTop: '10px solid #0f2a4a' }}>
-    <div style={{ fontSize: 24, letterSpacing: 5, fontWeight: 700, color: '#b97f0f' }}>THINK SRIRAM</div>
+  return new ImageResponse(<div style={{ background: '#ffffff', width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: 80, color: '#0a0a0a', borderTop: '10px solid #1f4fa3' }}>
+    <div style={{ fontSize: 24, letterSpacing: 5, fontWeight: 700, color: '#1f4fa3' }}>THINK SRIRAM</div>
     <div style={{ fontSize: 62, lineHeight: 1.12, fontFamily: 'serif' }}>{p.title}</div>
-    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 24, color: '#5b6472' }}><span>{authorName}</span><span>thinksriram.com</span></div>
+    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 24, color: '#555555' }}><span>{authorName}</span><span>thinksriram.com</span></div>
   </div>, size);
 }

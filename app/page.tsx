@@ -22,16 +22,6 @@ export default function Home() {
       <p className="eyebrow">AN INDEPENDENT PUBLICATION</p>
       <h1>Better Careers, Brighter Futures.</h1>
       <p className="hero-deck">Independent writing on how work, technology, economics, and learning shape the decisions we make.</p>
-      {added.length > 0 && <section className="home-recent" aria-labelledby="recently-added-heading">
-        <div className="section-heading"><h2 id="recently-added-heading">Recently Added</h2></div>
-        <div className="editorial-grid">{added.map(item => <article className="editorial-card" key={item.href}>
-          <p className="eyebrow">{item.section} · {item.kind}</p>
-          <h3><Link href={item.href}>{item.title}</Link></h3>
-          <time dateTime={item.publishedAt}>{formatDate(item.publishedAt)}</time>
-          <p>{item.description}</p>
-          <Link className="article-read" href={item.href} aria-label={`Open: ${item.title}`}>Read <span aria-hidden="true">→</span></Link>
-        </article>)}</div>
-      </section>}
       <div className="home-features">
         {featured && <article className="home-feature home-essay">
           <p className="eyebrow">Featured essay</p>
@@ -56,7 +46,17 @@ export default function Home() {
       <p className="home-reading-path"><Link href="/start-here">Start with five selected reads</Link></p>
     </div></section>
     <div className="shell">
-      <section className="publication-section"><div className="section-heading"><h2>Latest Thinking</h2><Link href="/writing">All writing →</Link></div><EditorialCards articles={latest.filter(article => article.url !== featured?.url)} /></section>
+      {added.length > 0 && <section className="publication-section" aria-labelledby="recently-added-heading">
+        <div className="section-heading"><h2 id="recently-added-heading">New Across the Site</h2></div>
+        <div className="editorial-grid">{added.map(item => <article className="editorial-card" key={item.href}>
+          <p className="eyebrow">{item.section} · {item.kind}</p>
+          <h3><Link href={item.href}>{item.title}</Link></h3>
+          <time dateTime={item.publishedAt}>{formatDate(item.publishedAt)}</time>
+          <p>{item.description}</p>
+          <Link className="article-read" href={item.href} aria-label={`Open: ${item.title}`}>Read <span aria-hidden="true">→</span></Link>
+        </article>)}</div>
+      </section>}
+      <section className="publication-section"><div className="section-heading"><h2>Latest Essays</h2><Link href="/writing">All writing →</Link></div><EditorialCards articles={latest.filter(article => article.url !== featured?.url)} /></section>
       <section className="publication-section" aria-labelledby="explore-heading"><div className="section-heading"><h2 id="explore-heading">Explore What Matters</h2><Link href="/topics">All topics →</Link></div>
         <div className="area-doors">{areas.map(area => <article className="area-door" key={area.slug}>
           <p className="eyebrow">{area.label}</p>

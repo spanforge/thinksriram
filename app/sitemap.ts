@@ -4,6 +4,7 @@ import { aiTopicRoutes } from '@/lib/ai-topics';
 import { humanAdvantageRoutes } from '@/lib/human-advantage';
 import { episodes, videos } from '@/lib/human-advantage-media';
 import { books, bookPath } from '@/lib/books';
+import { learnRoutes } from '@/lib/learn';
 import { pillars } from '@/lib/publication';
 import { seriesSlug } from '@/lib/discovery';
 import type { MetadataRoute } from 'next';
@@ -20,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...aiTopicRoutes().map(route => ({ url: base + route })),
     ...humanAdvantageRoutes().map(route => ({ url: base + route })),
     ...media.flatMap(([section, items]) => items.length ? [{ url: base + '/human-advantage/' + section }, ...items.map(item => ({ url: base + '/human-advantage/' + section + '/' + item.slug }))] : []),
+    ...learnRoutes().map(route => ({ url: base + route })),
     { url: base + '/books' },
     ...books.flatMap(book => [bookPath(book), ...book.sections.map(section => bookPath(book, section.slug))]).map(path => ({ url: base + path })),
     ...pillars.map(p => ({ url: base + '/topics/' + p.slug })),

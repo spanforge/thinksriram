@@ -37,6 +37,17 @@ export function articleBlocks(body: string) {
   });
 }
 
+function Steps({ text }: { text: string }) {
+  const [title, ...lines] = text.split("\n");
+  const note = lines.find(line => line.startsWith("note:"))?.replace(/^note:\s*/, "");
+  const steps = lines.filter(line => !line.startsWith("note:")).map(line => line.split("|").map(part => part.trim()));
+  return <figure className="steps-figure">
+    {title && <figcaption>{title}</figcaption>}
+    <ol>{steps.map(([label, detail], index) => <li key={index}><strong>{label}</strong>{detail && <span>{detail}</span>}</li>)}</ol>
+    {note && <p>{note}</p>}
+  </figure>;
+}
+
 export function Markdown({ blocks }: { blocks: ReturnType<typeof articleBlocks> }) {
   return <>{blocks.map((block, index) => {
     const text = <Inline text={block.text} />;
@@ -46,6 +57,7 @@ export function Markdown({ blocks }: { blocks: ReturnType<typeof articleBlocks> 
     if (block.type === "h3") return <h3 key={index} id={block.id}>{text}</h3>;
     if (block.type === "quote") return <blockquote key={index}>{text}</blockquote>;
     if (block.type === "verse") return <div className="verse-block" key={index}>{block.text}</div>;
+    if (block.type === "steps") return <Steps key={index} text={block.text} />;
     if (block.type === "ol" || block.type === "ul") {
       const items = block.text.split("\n").map((line, itemIndex) => <li key={itemIndex}><Inline text={line.replace(/^(?:\d+\.|[-*])\s+/, "")} /></li>);
       return block.type === "ol" ? <ol key={index} start={Number(block.text.match(/^\d+/)![0])}>{items}</ol> : <ul key={index}>{items}</ul>;

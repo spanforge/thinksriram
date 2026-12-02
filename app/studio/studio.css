@@ -5,7 +5,7 @@
 .studio-panel p, .studio-panel a, .studio-panel button { font-size: var(--text-sm); }
 .studio-panel a { display: inline-block; margin-top: 12px; font-weight: 600; }
 .studio-panel label { display: grid; gap: 6px; font: 600 var(--text-sm)/1.3 var(--font-sans); color: var(--ink-soft); min-width: 0; }
-.studio-panel :is(input, select, textarea) { width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); color: var(--ink); background: var(--surface); font: 400 var(--text-base)/1.5 var(--font-sans); }
+.studio-panel :is(input, select, textarea) { width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid var(--control-border); border-radius: var(--radius-sm); color: var(--ink); background: var(--surface); font: 400 var(--text-base)/1.5 var(--font-sans); }
 .studio-panel textarea { resize: vertical; }
 .studio-panel button { min-height: 44px; padding: 8px 16px; background: var(--brand); color: #fff; border: 1px solid var(--brand); border-radius: var(--radius-sm); font-weight: 600; cursor: pointer; }
 .studio-panel button:hover { background: var(--brand-hover); }
@@ -16,7 +16,7 @@
 .studio-row label { flex: 1 1 160px; }
 .studio-preview-toggle { justify-self: start; }
 .studio-preview { padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-sm); font: 400 1.2rem/1.75 var(--font-serif); }
-.studio-confirm { padding: 12px 16px; border-left: 3px solid var(--gold); background: var(--gold-soft); border-radius: var(--radius-sm); }
+.studio-confirm { padding: 12px 16px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: var(--radius-sm); }
 .studio-confirm p { margin-bottom: 8px; }
 .studio-copy { margin-bottom: 16px; }
 .studio-copy button { margin-top: 6px; }

@@ -8,10 +8,16 @@ import config from '@/content/publication.json';
 import { areas, ventures } from '@/lib/areas';
 
 type MenuLink = [label: string, href: string, note?: string];
-type NavItem = { label: string; href: string } | { label: string; id: string; links: MenuLink[]; also?: string[] };
+/** A dropdown. `heading` labels the links as one group, e.g. Learn › AI. */
+type NavItem = { label: string; href: string } | { label: string; id: string; links: MenuLink[]; heading?: [label: string, href: string]; also?: string[] };
 
 const navItems: NavItem[] = [
   { label: 'Start Here', href: '/start-here' },
+  { label: 'Learn', id: 'learn', heading: ['AI', '/learn/ai'], also: ['/learn'], links: [
+    ['AI Literacy for Beginners', '/learn/ai/literacy', 'A plain-language guide to using AI at work'],
+    ['100 ready-to-use prompts', '/learn/ai/literacy/100-prompts', 'Prompts for everyday work tasks'],
+    ['AI glossary', '/learn/ai/literacy/glossary', 'Plain definitions of common AI terms'],
+  ] },
   ...areas.map(area => ({ label: area.label, id: area.slug, also: area.also,
     links: area.links.map(({ label, href, note }): MenuLink => [label, href, note]) })),
   { label: 'Books', href: '/books' },
@@ -82,14 +88,15 @@ export function SiteHeader() {
               if (!event.currentTarget.contains(event.relatedTarget)) setOpenMenu(value => value === item.id ? null : value);
             }}>
               <button type="button" className="nav-learn-toggle" data-active={active} aria-expanded={expanded} aria-controls={`primary-${item.id}-links`} onClick={() => setOpenMenu(value => value === item.id ? null : item.id)}>{item.label} <span aria-hidden="true" /></button>
-              <ul id={`primary-${item.id}-links`} className="nav-learn-links" hidden={!expanded}>
+              <ul id={`primary-${item.id}-links`} className={item.heading ? 'nav-learn-links nav-grouped' : 'nav-learn-links'} hidden={!expanded}>
+                {item.heading && <li className="nav-group-heading"><Link href={item.heading[1]} aria-current={current === item.heading[1] ? 'page' : undefined} onClick={closeNavigation}>{item.heading[0]}</Link></li>}
                 {item.links.map(([label, href, note]) => <li key={href}>{isExternal(href)
                   ? <a href={href} rel="noopener" onClick={closeNavigation}>{label}{note && <small>{note}</small>}</a>
                   : <Link href={href} aria-current={isActive(href) ? 'page' : undefined} onClick={closeNavigation}>{label}{note && <small>{note}</small>}</Link>}</li>)}
               </ul>
             </div>;
           })}
-          <a className="nav-subscribe" href={config.subscribeUrl}>Subscribe</a>
+          <a className="nav-subscribe" href={config.subscribeUrl} aria-label="Subscribe on Substack (opens Substack)">Subscribe <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
     </header>
