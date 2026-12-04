@@ -80,7 +80,8 @@
 .venture-card { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-6); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
 .venture-card .eyebrow { color: var(--accent-strong); margin: 0; }
 .venture-card h2 { font-size: var(--text-xl); margin: 0; }
-.venture-card > p:not(.eyebrow):not(.venture-status) { color: var(--ink-muted); margin: 0; }
+.venture-card > p:not(.eyebrow):not(.venture-status):not(.venture-tagline) { color: var(--ink-muted); margin: 0; }
+.venture-card .venture-tagline { margin: 0; font: italic 400 var(--text-md)/1.4 var(--font-serif); color: var(--ink-soft); }
 .venture-card > a { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font: 600 var(--text-sm)/1 var(--font-sans); }
 .prose-block { max-width: 780px; margin: var(--space-8) 0; }
 .prose-block ul { padding-left: 1.2em; }

@@ -20,6 +20,7 @@ export default function VenturesPage() {
       return <li className="venture-card" key={venture.slug}>
         <p className="eyebrow">{venture.role}</p>
         <h2>{venture.name}</h2>
+        {venture.tagline && <p className="venture-tagline">{venture.tagline}</p>}
         <p>{venture.description}</p>
         <p className="venture-status">{venture.status}</p>
         {venture.url && (external

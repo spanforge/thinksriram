@@ -29,9 +29,9 @@ export default function About() {
     <p>This is an ambition, not an achievement: to become a trusted independent business thinker whom leaders consult on growth, competitiveness and long-term performance. The way there is the work on this site: regular insights, research that holds up, books and original frameworks.</p>
 
     <h2>Independence and ventures</h2>
-    <p>Think Sriram is a founder-led brand under Sriram Advisory. The views are my own and do not represent any employer or organisation. It is not an institutional research team.</p>
-    <p>Products and services live with separate ventures, not here:</p>
-    <ul>{ventures.map(venture => <li key={venture.slug}>{venture.url ? <a href={venture.url} rel="noopener" data-venture={venture.name}>{venture.name}</a> : venture.name}: {venture.role.charAt(0).toLowerCase() + venture.role.slice(1)}.</li>)}</ul>
+    <p>Think Sriram is one of the initiatives under <a href="https://www.sriramadvisory.com" rel="noopener" data-venture="Sriram Advisory">Sriram Advisory</a>, whose motto is <em>Independent thinking. Meaningful innovation.</em> Each initiative has its own site, audience and focus. Together they cover how people learn and build careers, and how organisations pay for and govern AI. The views here are my own and do not represent any employer or organisation. Think Sriram is not an institutional research team.</p>
+    <p>Think Sriram is for knowledge. Products, tools and advisory work live with the other ventures:</p>
+    <ul>{ventures.filter(venture => venture.slug !== 'sriram-advisory').map(venture => <li key={venture.slug}>{venture.url ? <a href={venture.url} rel="noopener" data-venture={venture.name}>{venture.name}</a> : venture.name}{venture.tagline && <> (<em>{venture.tagline}</em>)</>}: {venture.description.charAt(0).toLowerCase() + venture.description.slice(1)}</li>)}</ul>
     <p>When I write about a subject where I have a commercial interest, such as product adoption, I say so in the piece. <Link href="/ventures">More about the ventures</Link>. A separate <Link href="/careers">Career Intelligence</Link> offering is being rebuilt and will be clearly labelled when it launches.</p>
 
     <h2>Get in touch or subscribe</h2>
