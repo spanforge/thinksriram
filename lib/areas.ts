@@ -65,10 +65,10 @@ export const ventures = {
 /* Descriptions follow each venture's own site (sriramadvisory.com, getspanforge.com), read 2026-12-04. */
 export type Venture = { slug: string; name: string; tagline?: string; role: string; description: string; url: string | null; status: string };
 export const ventureList: Venture[] = [
-  { slug: 'think-sriram', name: 'Think Sriram', tagline: 'Learn. Think. Grow.', role: 'Public intellectual brand', url: '/', status: 'This website',
-    description: 'Education, research, books and frameworks, published openly. The home of the editorial work.' },
   { slug: 'sriram-advisory', name: 'Sriram Advisory', tagline: 'Independent thinking. Meaningful innovation.', role: 'Parent brand and commercial umbrella', url: 'https://www.sriramadvisory.com', status: 'Parent brand',
     description: 'The umbrella for independent initiatives on careers, AI economics and AI governance. Each has its own site, audience and focus.' },
+  { slug: 'think-sriram', name: 'Think Sriram', tagline: 'Learn. Think. Grow.', role: 'Public intellectual brand', url: '/', status: 'This website',
+    description: 'Education, research, books and frameworks, published openly. The home of the editorial work.' },
   { slug: 'ainternals', name: ventures.ainternals.name, tagline: 'The Economics of Intelligence.', role: 'AI economics tools and solutions', url: ventures.ainternals.url, status: ventures.ainternals.url ? 'Live' : 'Link not yet published',
     description: 'An early-stage startup on the economics of artificial intelligence: what AI costs, what it returns and whether it is sustainable, with free tools such as an AI total-cost-of-ownership calculator. The AI Economics research and lessons stay free on Think Sriram.' },
   { slug: 'adoptrivo', name: ventures.adoptrivo.name, role: 'Innovation and technology adoption solutions', url: ventures.adoptrivo.url, status: 'Live',
