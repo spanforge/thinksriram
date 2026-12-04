@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-export const alt = 'Think Sriram — Better Careers, Brighter Futures.';
+export const alt = 'Think Sriram — Learn. Think. Grow.';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 export default async function OpenGraphImage() {
@@ -11,7 +11,7 @@ export default async function OpenGraphImage() {
       <img alt="" src={'data:image/png;base64,' + mark.toString('base64')} width={72} height={72} />
       <div style={{ fontSize: 26, letterSpacing: 6, fontWeight: 700 }}>THINK SRIRAM</div>
     </div>
-    <div style={{ display: 'flex', flexDirection: 'column', fontFamily: 'serif', fontSize: 84, lineHeight: 1.06 }}><span>Better Careers,</span><span style={{ color: '#dbe5f5' }}>Brighter Futures.</span></div>
-    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 24, color: '#dbe5f5', borderTop: '1px solid rgba(255,255,255,0.15)', paddingTop: 28 }}><span>Careers · Technology · Learning · Better Decisions</span><span>thinksriram.com</span></div>
+    <div style={{ display: 'flex', flexDirection: 'column', fontFamily: 'serif', fontSize: 84, lineHeight: 1.06 }}><span>Learn. Think.</span><span style={{ color: '#dbe5f5' }}>Grow.</span></div>
+    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 24, color: '#dbe5f5', borderTop: '1px solid rgba(255,255,255,0.15)', paddingTop: 28 }}><span>Education · Business · Artificial Intelligence</span><span>thinksriram.com</span></div>
   </div>, size);
 }

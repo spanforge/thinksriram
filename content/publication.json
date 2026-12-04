@@ -1,7 +1,7 @@
 {
   "substackUrl": "https://thinksriram.substack.com",
   "subscribeUrl": "https://thinksriram.substack.com/subscribe",
-  "description": "Independent perspectives on the future of careers, AI, lifelong learning, economics, and better decisions. Explore research-informed writing from Think Sriram.",
+  "description": "Perspectives, research and practical knowledge at the intersection of human development, business and artificial intelligence, from Sriram Srinivasan.",
   "latestSlugs": [
     "ai-is-making-work-faster-but-where",
     "why-earning-more-money-doesnt-always",
@@ -65,6 +65,9 @@
   ],
   "pillarOverrides": {
     "socrates-and-the-art-of-the-right-question": "lifelong-learning"
+  },
+  "editorialPillarOverrides": {
+    "ai-is-making-work-faster-but-where": "ai"
   },
   "feedUrl": "https://thinksriram.substack.com/feed",
   "linksVerifiedAt": "2026-11-08"

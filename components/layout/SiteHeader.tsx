@@ -5,27 +5,39 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import config from '@/content/publication.json';
-import { areas, ventures } from '@/lib/areas';
+import { areas } from '@/lib/areas';
+import { editorialPillars } from '@/lib/pillars';
 
 type MenuLink = [label: string, href: string, note?: string];
 /** A dropdown. `heading` labels the links as one group, e.g. Learn › AI. */
 type NavItem = { label: string; href: string } | { label: string; id: string; links: MenuLink[]; heading?: [label: string, href: string]; also?: string[] };
 
+/*
+  Primary navigation (Restructuring Spec V1.0, §5): Insights | Learn | Research |
+  Books | Frameworks | Ventures | About | Subscribe. The earlier area menus
+  (Life & Career, AI, Innovation & Adoption) stay reachable through Insights.
+*/
 const navItems: NavItem[] = [
-  { label: 'Start Here', href: '/start-here' },
-  { label: 'Learn', id: 'learn', heading: ['AI', '/learn/ai'], also: ['/learn'], links: [
-    ['AI Literacy for Beginners', '/learn/ai/literacy', 'A plain-language guide to using AI at work'],
-    ['100 ready-to-use prompts', '/learn/ai/literacy/100-prompts', 'Prompts for everyday work tasks'],
-    ['AI glossary', '/learn/ai/literacy/glossary', 'Plain definitions of common AI terms'],
+  { label: 'Insights', id: 'insights', also: ['/writing', '/topics', '/series', '/start-here', ...areas.flatMap(area => area.also), '/innovation-and-adoption'], links: [
+    ['Start Here', '/start-here', 'A short sequence of representative reads'],
+    ['All insights', '/writing', 'The complete archive, newest first'],
+    ...editorialPillars.map(({ label, hub, description }): MenuLink => [label, hub.href, description]),
   ] },
-  ...areas.map(area => ({ label: area.label, id: area.slug, also: area.also,
-    links: area.links.map(({ label, href, note }): MenuLink => [label, href, note]) })),
+  { label: 'Learn', id: 'learn', also: ['/learn', '/ai-economics/lessons', '/world'], links: [
+    ['All learning', '/learn', 'Free courses and guides, no sign-up'],
+    ['AI Economics lessons', '/ai-economics/lessons', 'The economics of AI, from the fundamentals'],
+    ['AI Literacy for Beginners', '/learn/ai/literacy', 'A plain-language guide to using AI at work'],
+    ['The Human Advantage Project', '/human-advantage', 'Critical thinking, judgment and better decisions'],
+    ['Understand the World', '/world', 'Lessons and tools on economics, money and technology'],
+  ] },
+  { label: 'Research', href: '/research' },
   { label: 'Books', href: '/books' },
-  { label: 'About', id: 'about', links: [
-    ['About Sriram', '/about', 'The person behind the publication'],
+  { label: 'Frameworks', href: '/frameworks' },
+  { label: 'Ventures', href: '/ventures' },
+  { label: 'About', id: 'about', also: ['/editorial-notes', '/contact'], links: [
+    ['About Sriram', '/about', 'The founder, philosophy and current work'],
     ['Editorial standards', '/editorial-notes', 'How the writing is researched and corrected'],
     ['Contact', '/contact', 'Questions, ideas and corrections'],
-    ...(ventures.ainternals.url ? [[`${ventures.ainternals.name} ↗`, ventures.ainternals.url, ventures.ainternals.role] as MenuLink] : []),
   ] },
 ];
 const isExternal = (href: string) => /^https?:\/\//.test(href);
@@ -33,7 +45,7 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
 export function BrandLockup({ light = false }: { light?: boolean }) {
   return <>
     <span className="brand-mark" aria-hidden="true"><Image src={light ? '/images/brand-mark-light.png' : '/images/brand-mark.png'} alt="" width={80} height={80} sizes="40px" priority={!light} /></span>
-    <span className="brand-wordmark"><strong>THINK SRIRAM</strong><small>Better Careers, Brighter Futures</small></span>
+    <span className="brand-wordmark"><strong>THINK SRIRAM</strong><small>Learn. Think. Grow.</small></span>
   </>;
 }
 

@@ -53,5 +53,25 @@ export const areas: Area[] = [
 /** Separate organisations, linked only where relevant. A null url renders nothing. */
 export const ventures = {
   adoptrivo: { name: 'Adoptrivo', url: 'https://www.adoptrivo.com', contactUrl: 'https://www.adoptrivo.com/contact', role: 'early-stage startup helping founders and small teams think through a product idea, who it is for and what helps people start using it' },
-  ainternals: { name: 'AInternals', url: null as string | null, role: 'AI tools and calculators' },
+  ainternals: { name: 'AInternals', url: 'https://www.ainternals.com' as string | null, role: 'AI tools and calculators' },
 };
+
+/*
+  The venture ecosystem (Restructuring Spec V1.0, §7.6). Editorial content stays on
+  Think Sriram. A venture gets a link only when its destination is verified (url set);
+  until then it shows a plain status label and no call to action. Do not add services,
+  prices or availability here without owner approval.
+*/
+export type Venture = { slug: string; name: string; role: string; description: string; url: string | null; status: string };
+export const ventureList: Venture[] = [
+  { slug: 'think-sriram', name: 'Think Sriram', role: 'Public intellectual brand', url: '/', status: 'This website',
+    description: 'Education, research, books and frameworks, published openly. The home of the editorial work.' },
+  { slug: 'sriram-advisory', name: 'Sriram Advisory', role: 'Parent brand and commercial umbrella', url: 'https://www.sriramadvisory.com', status: 'Parent brand',
+    description: 'The umbrella under which Think Sriram and the related ventures sit.' },
+  { slug: 'ainternals', name: ventures.ainternals.name, role: 'AI economics tools and solutions', url: ventures.ainternals.url, status: ventures.ainternals.url ? 'Live' : 'Link not yet published',
+    description: 'Tools for working through the economics of AI. The AI Economics research and lessons stay free on Think Sriram.' },
+  { slug: 'adoptrivo', name: ventures.adoptrivo.name, role: 'Innovation and technology adoption solutions', url: ventures.adoptrivo.url, status: 'Live',
+    description: `An ${ventures.adoptrivo.role}.` },
+  { slug: 'spanforge', name: 'Spanforge', role: 'Learning and technology solutions', url: 'https://www.getspanforge.com', status: 'Live',
+    description: 'Learning and technology solutions.' },
+];

@@ -3,7 +3,7 @@ const origin=process.env.SITE_URL||'http://localhost:3106';
 async function html(route){const r=await fetch(origin+route);assert.equal(r.status,200,route);return (await r.text()).replace(/<!--.*?-->/g,'');}
 (async()=>{
   const home=await html('/');
-  for(const text of ['AN INDEPENDENT PUBLICATION','Better Careers,','Brighter Futures.','Explore What Matters','Latest Thinking','A Note from Sriram','Stay Curious. Keep Learning.'])assert(home.includes(text),text);
+  for(const text of ['LEARN. THINK. GROW.','Understand change. Think independently. Create lasting value.','Three Pillars','Latest Insights','Featured Research','Sriram Srinivasan','Stay Curious. Keep Learning.'])assert(home.includes(text),text);
   assert(!home.includes('<fieldset'));assert(!home.includes('buttondown'));assert(!home.includes('Signup coming soon'));
   assert(home.includes('https://thinksriram.substack.com/subscribe'));
   assert(home.includes('https://thinksriram.substack.com/p/ai-is-making-work-faster-but-where'));
@@ -26,7 +26,7 @@ async function html(route){const r=await fetch(origin+route);assert.equal(r.stat
   }
   assert((await html('/topics/careers')).includes('Careers'));
   assert((await html('/resources')).includes('Commercial Resources'));
-  assert((await html('/about')).includes('About Think Sriram'));
+  assert((await html('/about')).includes('About Sriram'));
   assert((await html('/writing?q=training+programme')).includes('socrates-and-the-art-of-the-right-question'));
   assert((await html('/writing?q=unfindableword7723')).includes('No articles match'));
   assert((await html('/writing?series=bhaja-govindam&page=2')).includes('Page 2 of 4'));

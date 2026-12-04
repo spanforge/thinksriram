@@ -7,7 +7,8 @@ const {pillars,pillarFor,latestThinking,editorialArticles,publication}=require('
 const posts=getAllContent();
 assert.equal(publication.substackUrl,'https://thinksriram.substack.com');
 assert.equal(publication.subscribeUrl,'https://thinksriram.substack.com/subscribe');
-assert.equal(require('../content/site.json').tagline,'Better Careers, Brighter Futures.');
+assert.equal(require('../content/site.json').tagline,'Learn. Think. Grow.');
+assert(editorialArticles().every(a=>['education-and-human-development','business-and-innovation','ai'].includes(a.editorialPillar)),'every article maps to one of the three editorial pillars');
 assert.equal(pillars.length,5);
 assert(posts.length>=50);
 assert(posts.every(p=>pillars.some(t=>t.slug===pillarFor(p).slug)));

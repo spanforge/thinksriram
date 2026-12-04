@@ -9,14 +9,25 @@ const nextConfig: NextConfig = {
   // The original Career Intelligence products were retired. Old URLs land on the
   // coming-soon page. Temporary (307) so the relaunch can reuse these paths.
   async redirects() {
+    // /frameworks itself is now the frameworks catalogue (Restructuring Spec V1.0, §7.5).
+    // Old Career Intelligence framework pages under it still go to /careers; current
+    // framework slugs (lib/frameworks.ts) are excluded so they are never redirected.
+    const frameworkSlugs = [
+      "verification-capacity-framework", "intellectual-capability-gap", "intellectual-dividend-of-ai",
+      "cognitive-reinvestment", "think-consult-challenge-verify-own", "claim-examination-framework",
+    ];
     const retired = [
       "/guides", "/guides/:path*", "/products", "/products/:path*", "/bundles", "/assessments",
       "/reports", "/report", "/career-intelligence-report", "/career-intelligence-report/:path*",
-      "/frameworks", "/frameworks/:path*", "/free", "/free/:path*", "/ai-literacy", "/ai-literacy/:path*",
+      `/frameworks/:path((?!(?:${frameworkSlugs.join("|")})$).+)`, "/free", "/free/:path*", "/ai-literacy", "/ai-literacy/:path*",
       "/methodology", "/services/:path*", "/tools/:path*", "/payment-status", "/purchase-terms",
       "/refund", "/disclaimer", "/resources",
     ];
-    return retired.map(source => ({ source, destination: "/careers", permanent: false }));
+    return [
+      ...retired.map(source => ({ source, destination: "/careers", permanent: false })),
+      // Insights is the navigation label for the existing /writing archive; keep one canonical URL.
+      { source: "/insights", destination: "/writing", permanent: true },
+    ];
   },
   async headers() {
     return [{ source: "/:path*", headers: [

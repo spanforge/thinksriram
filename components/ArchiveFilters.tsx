@@ -1,11 +1,12 @@
 import Link from "next/link";
 
-export function ArchiveFilters({ query, topic, year, series, topics, years, seriesOptions }: {
-  query: string; topic: string; year: string; series: string;
+export function ArchiveFilters({ query, pillar = '', topic, year, series, topics, years, seriesOptions }: {
+  query: string; pillar?: string; topic: string; year: string; series: string;
   topics: { slug: string; label: string }[]; years: string[]; seriesOptions: { slug: string; label: string }[];
 }) {
   const selectedFilters = Number(!!topic) + Number(!!year) + Number(!!series);
   return <form className="filters archive-filters" action="/writing" role="search">
+    {pillar && <input type="hidden" name="pillar" value={pillar} />}
     <div className="archive-search">
       <label htmlFor="writing-search">Search articles
         <input id="writing-search" type="search" name="q" defaultValue={query} placeholder="Title or keyword" />
@@ -27,6 +28,6 @@ export function ArchiveFilters({ query, topic, year, series, topics, years, seri
         </select></label>
       </div>
     </details>
-    {(query || topic || year || series) && <Link href="/writing">Clear filters</Link>}
+    {(query || pillar || topic || year || series) && <Link href="/writing">Clear filters</Link>}
   </form>;
 }

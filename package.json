@@ -15,6 +15,7 @@
     "verify:review": "node scripts/verify-review.cjs",
     "verify:review-site": "node scripts/verify-review-site.cjs",
     "verify:ai-economics": "node scripts/verify-ai-economics.cjs",
+    "verify:restructure": "node scripts/verify-restructure.cjs",
     "dev:ai-economics": "node -e \"process.env.AI_ECONOMICS_PREVIEW='true'; require('child_process').spawn(process.execPath, [require.resolve('next/dist/bin/next'), 'dev', '-p', '3001'], { stdio: 'inherit', env: process.env }).on('exit', c => process.exit(c ?? 0))\""
   },
   "dependencies": {
