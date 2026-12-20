@@ -1,0 +1,15 @@
+Local QA | 19 December 2026 | redesign/v2-1
+
+Build, active-app ESLint, TypeScript and three Node regression tests passed. The tests cover publication time, approval states, invalid input, Unicode normalization, identity and related records. The old baseline could not fetch Google fonts. Local fonts now build offline.
+
+The production-mode local crawl checked 23 sitemap pages, canonical and Open Graph presence, internal links and 357 retired probes with zero failures. It checked the hub redirect, worker retirement, unknown media and the POST-only metrics API separately. This is a repository-derived inventory. Production logs, search indexing, CDN caches and unknown external aliases have not been audited.
+
+Chromium and axe checked home, English, Tamil, Tamil show, signup, topics and search. The isolated populated build additionally exercised Tamil episode and English article templates. No horizontal document overflow at 320, 375, 768, 1024 or 1440 CSS pixels. No axe violations in the tested desktop states. Mobile menu open and Escape passed. A Tamil click stored /tamil. A decomposed Unicode Tamil search returned three matching private test records. Testing does not replace native-language proofreading, manual keyboard traversal or screen readers.
+
+One local Chromium 375px mobile simulation at 4x CPU slowdown, 100ms latency and 200 KB/s download recorded LCP 1392ms and CLS 0 on the empty homepage. No field percentile or INP claim. Retest with actual artwork and traffic.
+
+One newsletter interaction produced one newsletter_cta_click in the test log. The server accepted same-origin events, rejected foreign origin with 403 and rejected an unverified confirmation event with 400. The default configuration is off. No verified signup integration is present.
+
+A disposable copy ran the editor through two English and three Tamil reels and an article, correction, archive and export/restore. Automated reel form times were 1362, 679, 730, 620 and 670 milliseconds. These are browser automation timings only. The required five human measurements remain outstanding. The restored originals and metadata matched byte for byte. No test records were added to the release. A separate local code and content archive restored 331 files with matching bytes. It includes the initial font dependency change. Use the baseline Git revision for the earlier dependency versions. No offsite backup, account recovery or hosting rollback has been demonstrated.
+
+Both YouTube channels and Instagram profiles returned HTTP 200 and matching Think Sriram names. The Substack signup page returned HTTP 200 with the name Think Sriram. Publication branding, channel ownership, contact access, approval of launch records, hosting limits and the release gates in Implementation Plan V1.0 remain with the founder.

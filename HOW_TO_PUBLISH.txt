@@ -1,39 +1,22 @@
-PUBLISHING ON THINK SRIRAM
+PUBLISHING ON THINK SRIRAM — V2.1
 
-1. Start the site with npm run dev -- --hostname localhost --port 3000.
-2. Open http://localhost:3000/studio. Enter a title, topic, summary, and essay.
-3. Save draft to come back later. Preview essay to check the rendered body.
-4. Choose Publish to local archive, then Confirm publish. This creates an
-   MDX file in content/essays and lists the essay in the local Writing archive.
-5. Open the local essay to check it. Deploy the new MDX file through the
-   existing website hosting workflow. If the host deploys from Git, commit
-   and push the new essay file along with any site changes that are needed.
-6. Check the real public page. In Studio, select the essay, then copy the
-   permanent link or edit and copy the starter text for LinkedIn, Substack
-   Notes, or X. Post that short text yourself. The full essay lives on
-   Think Sriram.
+QUICK IMPORT
+Run npm run studio and open http://127.0.0.1:4327. Select the series in Paste URL and import. Paste up to 50 public YouTube links from one series, one per line. For a matching Instagram reel put a vertical bar and its URL on the same line. Only import material you have permission to use.
 
-Drafts stay in .studio-drafts on this computer. This folder is ignored by Git.
-Keep a private backup if you want draft copies on another computer. Studio is
-available on localhost during development. Published files belong in your
-website repository and appear in Writing, Topics, RSS, and the sitemap.
-Keep the URL slug unchanged when you revise a published essay. Edit the
-existing MDX file directly to revise it.
+The studio suggests an editable slug, title, channel credit and local JPEG. Title and thumbnail lookup work without a key. For publication time and duration enable YouTube Data API v3 and set YOUTUBE_API_KEY in the ignored .env.local file, then restart the studio. Keep the key private. The original time is displayed in IST. Review every suggestion and confirm the channel and artwork before approving. Replace poor or cropped thumbnails with original artwork.
 
-MANUAL PUBLISHING
+Failed lines stay in the box. Correct and retry, or use manual entry below. Successful rows are private drafts. Choose each in Open saved revision, enter the original number, dates and duration if missing, alt text, summary, insight, tags and applicable sources. Add or change the Instagram link in that same form. Imported images stay under .studio-drafts/media until approval, so back up the whole private draft folder. Approval copies artwork to edition/media. Rebuild to display approved changes.
 
-You can still place a UTF-8 .txt file in content. Put the title on the first
-line, leave a blank line, and add the body. The filename becomes the URL slug.
-For a fixed date, start the filename with a date such as 2026-10-16. Keep
-unpublished text outside content or use an underscore prefix, such as
-_unfinished-note.txt.
+QUICK IMPORT
+Run npm run studio and open http://127.0.0.1:4327. Select the series in Paste URL and import. Paste up to 50 public YouTube links from one series, one per line. For a matching Instagram reel put a vertical bar and its URL on the same line. Only import material you have permission to use.
 
-Existing MDX files and URLs remain supported. A draft or scheduled status, or
-a future date, keeps MDX content out of public pages. Markdown headings,
-paragraphs, lists, emphasis, and HTTPS links are supported. Optional MDX
-fields include genre, editorialNote, sources, updatedAt, correction, series,
-and seriesOrder. An entry in sources can be a URL or "URL | Link label".
+The studio suggests an editable slug, title, channel credit and local JPEG. Title and thumbnail lookup work without a key. For publication time and duration enable YouTube Data API v3 and set YOUTUBE_API_KEY in the ignored .env.local file, then restart the studio. Keep the key private. The original time is displayed in IST. Review every suggestion and confirm the channel and artwork before approving. Replace poor or cropped thumbnails with original artwork.
 
-For a new essay, write a short summary asking the question the essay answers
-or giving readers one reason to click. Use that summary as a starting point
-for short social posts, then link to the canonical article on thinksriram.com.
+Failed lines stay in the box. Correct and retry, or use manual entry below. Successful rows are private drafts. Choose each in Open saved revision, enter the original number, dates and duration if missing, alt text, summary, insight, tags and applicable sources. Add or change the Instagram link in that same form. Imported images stay under .studio-drafts/media until approval, so back up the whole private draft folder. Approval copies artwork to edition/media. Rebuild to display approved changes.
+
+1. Use an authorised local checkout with Node 24. Run npm run studio and visit http://127.0.0.1:4327. The old /studio route is retired.
+2. Choose a show or Articles. Use a unique stable ID and slug. Prepare the original artwork in edition/media and provide its /media/ filename. Verify publication time in IST, original episode number, duration, canonical video, rights and accessible description.
+3. Write a standalone companion. Explain the question, evidence, limitations and practical insight in the episode language. Add topics and sources, one per line, separated by vertical bars as shown in the form. Use the opinion checkbox only for work without material factual claims. Never import a retired article.
+4. Save the draft. Inspect the live form preview and source links. Submit the revision for review. The authorised editor must check it, enter their name and confirm approval. For future times the site schedules visibility in IST once the build is deployed.
+5. Review edition/records.json and the referenced artwork in a private diff. Keep drafts and unapproved assets out. Test, export and review in protected staging before release. Approval in the form changes local files only.
+6. Open the saved record to correct or unpublish. Preserve prior notes and append a dated correction. Rebuild and check listings, original URL, related pages, artwork and sitemap. Use npm run export:content before major changes. See release/Technical-Specification-V1.0.txt for recovery.

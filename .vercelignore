@@ -1,0 +1,16 @@
+backups/
+.studio-drafts/
+exports/
+content/
+lib/
+components/
+vendor/
+.tmp-*/
+tmp-docx-extract/
+*.zip
+*.pdf
+*.docx
+*.md
+/*.png
+*.log
+release/
