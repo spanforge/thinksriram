@@ -1,0 +1,21 @@
+Think Sriram | Design System V1.0 | working prototype, founder review pending
+
+The running app is the responsive prototype. Use /, /english, /tamil, /tamil/veroru-konam, /english/beyond-the-visible/articles and /subscribe. Review populated detail pages only with approved records or in a private test copy. See app/style.css and app/art.tsx.
+
+Navy #14283F carries the masthead accents, dark hero and newsletter. Gold #E7B85D is the emphasis colour on navy and the fill behind dark action text. The canvas is ivory #FAF8F3 with charcoal #252525 body text. Local variable fonts are Playfair Display for English headings, Inter for UI and Noto Sans Tamil for Tamil. Preserve the bundled OFL notices in each Fontsource dependency. The interface starts at 16px. Reading pages use 18px and a 68ch measure. Use 4/8/12/16/24/32/48/64px spacing as a guide.
+
+Desktop wireframe
+Wordmark and primary links | search | subscription
+Headline, promise and two language links | original globe engraving
+Feature image | headline and summary
+Latest grid up to six | view all
+English series × 3, Tamil series × 3, articles, newsletter, footer
+
+Mobile wireframe
+Wordmark | menu with expanded state and Escape
+Headline, promise, language actions, feature, chronological list
+Stacked series, articles, newsletter and footer
+
+Above 1000px use three columns. At 1000px collapse navigation and use two columns. At 740px stack cards and remove the globe. Preserve natural Tamil line height, wrap long words and retain portrait 9:16 and landscape 16:9 artwork with contain. The six abstract vector covers are new design proposals. Approve or replace them with authorised show artwork. They never stand in for episode thumbnails.
+
+Language pages lead with recent releases and series. Show pages lead with the latest and then archive. Detail pages keep summary, artwork, optional player, text, evidence, corrections and related links in reading order. The signup page separates English and Tamil platform links from the English newsletter. Visible keyboard outlines, honest empty states, missing artwork text, player loading status, retry and 404 are required. No motion or autoplay is necessary.

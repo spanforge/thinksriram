@@ -1,28 +1,12 @@
-# thinksriram
-Think Sriram Website
+# Think Sriram
 
-Start the site with `npm run dev -- --hostname localhost --port 3000`.
-Open the [local Essay Studio](http://localhost:3000/studio) to draft, preview,
-publish an essay to the workspace archive, and prepare sharing copy.
-See [publishing instructions](HOW_TO_PUBLISH.txt) for deployment.
+The bilingual relaunch uses Next.js App Router, TypeScript and a separate file-based edition. Use Node 24 and npm ci. Run `npm run dev` for development and `npm run studio` for local editorial work. See [publishing instructions](HOW_TO_PUBLISH.txt).
 
-## Understand the World
+Run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. Serve that build with `npm start -- -H 127.0.0.1 -p 3421` and run `npm run verify:site` in a second terminal. Set TEST_ORIGIN to test another local address.
 
-Open http://localhost:3000/world from the main navigation. For production,
-run `npm run build` and deploy the existing Next.js project on Vercel.
-The World routes are prerendered and share the main site's navigation.
-The full site uses server routes for its existing features.
+- [Design system](release/Design-System-V1.0.txt)
+- [Architecture, publishing, analytics and recovery](release/Technical-Specification-V1.0.txt)
+- [Release gates, operating budget and maintenance](release/Implementation-Plan-V1.0.txt)
+- [Local verification and limitations](release/Verification.txt)
 
-To publish a lesson, copy a Markdown file from `content/world/lessons`.
-Pick an unused stable ID and a unique lowercase URL slug. Keep a published
-slug stable. Set the category, publication date, description, related IDs
-and official sources in the frontmatter. Write an original explanation,
-an example, a limitation and a reasoning question. Put the feedback under
-`## Knowledge check` to make it expandable. Add `reviewedAt` after review.
-Run the build, preview the lesson and test its links before deployment.
-
-For a Question of the Week, add a dated Markdown file in
-`content/world/questions`. The most recently published question is featured on the home page. Older questions remain available at /world/questions. The question
-goes in the body. Use optional `answer` and `relatedLesson` frontmatter for
-expandable feedback and a link to a stable lesson ID.
-Run `node scripts/verify-world.cjs` to check lesson metadata and simulator calculations.
+Only edition/ feeds the public site. Legacy files in content/, components/, lib/ and older scripts are outside the relaunch. Keep backups, exports, credentials and private drafts off public hosting. Vercel production requires explicit founder approval. Do not set RELAUNCH_APPROVED in preview or by default.

@@ -1,1 +1,10 @@
-import Link from 'next/link';export default function NotFound(){return <div className="prose not-found"><p className="eyebrow">A MISSING PAGE</p><h1>Nothing here just yet.</h1><p>This page may have moved, or the writing may not be published.</p><Link href="/writing">Return to the writing →</Link></div>}
+import { SiteLink } from "./site-link";
+export default function Missing() {
+  return (
+    <div className="wrap section">
+      <h1>Page unavailable</h1>
+      <p>This address may have been retired.</p>
+      <SiteLink href="/search">Search Think Sriram →</SiteLink>
+    </div>
+  );
+}

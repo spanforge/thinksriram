@@ -1,1 +1,0 @@
-import copy from '@/content/editorial.json';import {renderMarkdown} from '@/lib/content';export const metadata={title:'Privacy',alternates:{canonical:'/privacy'}};export default function Page(){return <div className="prose"><h1>Privacy</h1>{renderMarkdown(copy.privacy).map((b,i)=>b.type==='h2'?<h2 key={i}>{b.text}</h2>:<p key={i}>{b.text}</p>)}</div>}

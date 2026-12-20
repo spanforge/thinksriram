@@ -1,32 +1,90 @@
-import type { Metadata, Viewport } from 'next';
-import { Inter, Source_Serif_4 } from 'next/font/google';
-import './globals.css';
-import './restructure.css';
-import { SiteHeader } from '@/components/layout/SiteHeader';
-import { SiteFooter } from '@/components/layout/SiteFooter';
-import { authorName, site, base } from '@/lib/site';
-import { publication } from '@/lib/publication';
-import { PublicationAnalytics } from '@/components/PublicationAnalytics';
-
-const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' });
-const sourceSerif = Source_Serif_4({ subsets: ['latin'], display: 'swap', variable: '--font-source-serif', style: ['normal', 'italic'], axes: ['opsz'] });
-
-export const metadata: Metadata = {
+import { SiteLink } from "./site-link";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/playfair-display";
+import "@fontsource-variable/noto-sans-tamil";
+import "@fontsource-variable/playfair-display/wght-italic.css";
+import "./style.css";
+import { Navigation, Metrics } from "./interactive";
+import { base } from "../edition/model";
+import { Channels, Brand, contact } from "./shared";
+export const metadata = {
   metadataBase: new URL(base),
-  title: { default: `Think Sriram | ${site.tagline}`, template: '%s | Think Sriram' },
-  description: publication.description,
-  alternates: { types: { 'application/rss+xml': '/rss.xml' } },
-  openGraph: { siteName: site.title, title: site.title, description: publication.description, type: 'website', locale: 'en_IN', images: [{ url: '/opengraph-image', width: 1200, height: 630 }] },
-  twitter: { card: 'summary_large_image', images: ['/opengraph-image'] }
+  title: { default: "Think Sriram", template: "%s | Think Sriram" },
+  robots:
+    process.env.SITE_ENV === "staging" || process.env.VERCEL_ENV === "preview"
+      ? { index: false, follow: false }
+      : undefined,
 };
-export const viewport: Viewport = { themeColor: '#ffffff' };
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const schema = {
-    '@context': 'https://schema.org', '@graph': [
-      { '@type': 'Person', '@id': base + '/about#sriram', name: authorName, url: base + '/about', sameAs: [site.linkedin] },
-      { '@type': 'WebSite', '@id': base + '/#website', name: site.title, alternateName: `${site.title}: ${site.tagline}`, url: base, description: publication.description, author: { '@id': base + '/about#sriram' }, publisher: { '@id': base + '/about#sriram' } }
-    ]
-  };
-  return <html lang="en" className={`${inter.variable} ${sourceSerif.variable}`}><body><SiteHeader /><main id="main" tabIndex={-1}>{children}</main><SiteFooter /><PublicationAnalytics /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} /></body></html>;
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <span id="new-tab-notice" hidden>Opens in a new tab or window</span>
+        <SiteLink className="skip" href="#main">
+          Skip to content
+        </SiteLink>
+        <header id="top">
+          <div className="wrap bar">
+            <Brand />
+            <Navigation />
+          </div>
+        </header>
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
+        <footer>
+          <div className="wrap grid">
+            <div>
+              <Brand />
+              <p>
+                Sriram Srinivasan founded Think Sriram to explore the questions
+                behind everyday choices, in English and Tamil.
+              </p>
+              <small>© {new Date().getFullYear()} Think Sriram</small>
+            </div>
+            <nav aria-label="Explore">
+              <strong>Explore</strong>
+              <SiteLink href="/english">English</SiteLink>
+              <SiteLink href="/tamil" lang="ta">தமிழ்</SiteLink>
+              <SiteLink href="/beyond-the-visible">Beyond the Visible</SiteLink>
+              <SiteLink href="/topics">Topics</SiteLink>
+              <SiteLink href="/search">Search</SiteLink>
+            </nav>
+            <nav aria-label="Footer">
+              <strong>Publication</strong>
+              {Object.entries({
+                "/about": "About",
+                "/editorial-standards": "Editorial standards",
+                "/privacy": "Privacy",
+                "/subscribe": "Subscribe",
+                [contact]: "Contact",
+              }).map(([url, name]) => (
+                <SiteLink key={url} href={url}>
+                  {name}
+                </SiteLink>
+              ))}
+            </nav>
+            <div>
+              <Channels lang="en" />
+              <Channels lang="ta" />
+              <SiteLink href="#top">Back to top ↑</SiteLink>
+            </div>
+          </div>
+        </footer>
+        <Metrics />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "Think Sriram",
+              url: base,
+              founder: { "@type": "Person", name: "Sriram Srinivasan" },
+            }),
+          }}
+        />
+      </body>
+    </html>
+  );
 }

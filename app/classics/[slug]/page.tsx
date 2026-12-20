@@ -1,1 +1,0 @@
-import {permanentRedirect,notFound} from 'next/navigation';import {getAllContent} from '@/lib/content';export default async function Page({params}:{params:Promise<{slug:string}>}){const {slug}=await params;if(!getAllContent().some(p=>p.slug===slug))notFound();permanentRedirect('/writing/'+slug)}

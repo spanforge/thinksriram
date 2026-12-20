@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Think Sriram · Local editor</title>
+  <style>
+    body {
+      background: #faf8f3;
+      color: #14283f;
+      font: 16px/1.6 system-ui;
+      margin: 3% auto;
+      width: min(92%, 1000px);
+    }
+    main {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+      gap: 32px;
+    }
+    input:not([type="checkbox"]),
+    textarea,
+    select,
+    button {
+      width: 100%;
+      box-sizing: border-box;
+      font: inherit;
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+    button {
+      background: #14283f;
+      color: white;
+      cursor: pointer;
+    }
+    img {
+      max-width: 100%;
+      max-height: 42vh;
+    }
+    aside {
+      align-self: start;
+      position: sticky;
+      top: 0;
+      max-height: 95vh;
+      overflow: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    label {
+      display: block;
+    }
+    output {
+      background: #ffe4aa;
+      display: block;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+    #imports {
+      padding: 20px;
+      border: 1px solid #c9c7be;
+      background: white;
+      margin-bottom: 20px;
+    }
+    #imports button {
+      background: #e7b85d;
+      color: #14283f;
+      font-weight: bold;
+    }
+    #results {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+  </style>
+  <h1>Think Sriram · Local editor</h1>
+  <section id="imports">
+    <h2>Paste URL and import</h2>
+    <label>Import into<select id="target"></select></label>
+    <label
+      >YouTube links · one per line, up to 50
+      <textarea
+        id="urls"
+        rows="3"
+        placeholder="YouTube URL | optional Instagram reel URL"
+      ></textarea>
+    </label>
+    <button type="button" id="import" disabled>Import as private drafts</button>
+    <small id="hint"></small>
+    <div role="status" id="results"></div>
+  </section>
+  <output role="status"></output
+  ><label>Open saved revision<select id="open"></select></label>
+  <main>
+    <form>
+      <label>Series<select name="section"></select></label>
+      <div id="fields"></div>
+      <fieldset><legend>Topics</legend></fieldset>
+      <label
+        ><input type="checkbox" name="opinion" /> No material factual claims
+        requiring sources</label
+      >
+      <label><input type="checkbox" name="featured" /> Editor’s pick</label>
+      <button value="draft">Save private draft</button
+      ><button value="review">Validate and submit for review</button>
+      <label>Approving editor<input name="editor" /></label
+      ><button value="approve">Approve for release or schedule</button
+      ><button value="archive">Unpublish</button>
+    </form>
+    <aside>
+      <strong id="show"></strong>
+      <h2></h2>
+      <img alt="" />
+      <p></p>
+    </aside>
+  </main>
+  <script>
+    const $ = (s) => document.querySelector(s),
+      form = $("form"),
+      f = form.elements;
+    let state, selected;
+    const fields = {
+      id: "Stable ID",
+      slug: "URL slug",
+      title: "Title",
+      number: "Original episode number",
+      video: "YouTube URL",
+      instagram: "Instagram reel URL (optional)",
+      duration: "Duration (mm:ss or h:mm:ss)",
+      published: "Original release time (IST)",
+      summary: "Summary",
+      body: "Standalone text · question, context, insight, implications and limitations",
+      art: "Artwork · place file in edition/media, enter /media/name.webp",
+      alt: "Artwork description",
+      credit: "Rights / attribution",
+      sources: "Sources · title | https://url | publisher | YYYY-MM-DD",
+      transcript: "Optional transcript",
+      corrections: "Corrections · YYYY-MM-DD | explanation",
+      seoTitle: "Optional SEO title",
+      seoDescription: "Optional SEO description",
+    };
+    for (const [name, label] of Object.entries(fields)) {
+      const l = document.createElement("label"),
+        input = document.createElement(
+          ["body", "summary", "sources", "transcript", "corrections"].includes(
+            name,
+          )
+            ? "textarea"
+            : "input",
+        );
+      if (name === "published") {
+        input.type = "datetime-local";
+        input.step = 1;
+      }
+      if (name === "body") input.rows = 9;
+      l.textContent = label;
+      input.name = name;
+      l.append(input);
+      $("#fields").append(l);
+    }
+    function refresh(data) {
+      state = data;
+      $("#open").replaceChildren(
+        new Option("New record", ""),
+        ...[...data.drafts, ...data.rows].map(
+          (x, i) =>
+            new Option((x.title || x.id) + " · " + x.status + " · " + x.id, i),
+        ),
+      );
+    }
+    function preview() {
+      const s = state.sections.find((s) => s.path === f.section.value);
+      for (const k of ["number", "duration", "video", "instagram"])
+        f[k].parentElement.hidden = s.format === "Article";
+      $("#show").textContent =
+        s.name + " · " + s.lang + " · " + f.published.value + " IST";
+      $("aside h2").textContent = f.title.value;
+      $("aside").lang = s.lang;
+      $("aside p").textContent = [
+        f.summary.value,
+        f.body.value,
+        f.sources.value,
+        f.transcript.value,
+        f.corrections.value,
+      ].join("\n\n");
+      $("img").alt = f.alt.value;
+      if (/^\/media\/[a-z0-9-]+\.(jpg|png|webp)$/.test(f.art.value))
+        $("img").src = f.art.value;
+      else $("img").removeAttribute("src");
+    }
+    function edit(x) {
+      dirty = false;
+      selected = x;
+      form.reset();
+      f.id.readOnly = !!x;
+      if (x) {
+        for (const [k, v] of Object.entries(x))
+          if (f[k] && k !== "tags") {
+            if (typeof v === "boolean") f[k].checked = v;
+            else if (Array.isArray(v))
+              f[k].value = v
+                .map((o) => Object.values(o).join(" | "))
+                .join("\n");
+            else if (k === "published" && v)
+              f[k].value = new Date(Date.parse(v) + 19800000)
+                .toISOString()
+                .slice(0, 19);
+            else f[k].value = v;
+          }
+        for (const box of form.querySelectorAll("[name=tags]"))
+          box.checked = x.tags.includes(box.value);
+      }
+      preview();
+    }
+    $("#open").onchange = (e) =>
+      edit([...state.drafts, ...state.rows][e.target.value]);
+    let dirty = false;
+    form.oninput = () => {
+      dirty = true;
+      preview();
+    };
+    $("#import").onclick = async () => {
+      const lines = $("#urls")
+        .value.split(/\r?\n/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const log = $("#results");
+      if (!lines.length || lines.length > 50) {
+        log.textContent = "Paste 1–50 YouTube links.";
+        return;
+      }
+      if (dirty) {
+        log.textContent = "Save your open form as a draft before importing.";
+        return;
+      }
+      const section = $("#target").value;
+      const failed = [],
+        messages = [];
+      let first;
+      const controls = ["#import", "#urls", "#target", "#open"].map($);
+      controls.forEach((c) => (c.disabled = true));
+      $("main").inert = true;
+      try {
+        for (const [i, line] of lines.entries()) {
+          log.textContent = [
+            ...messages,
+            "Importing " + (i + 1) + " of " + lines.length + "…",
+          ].join("\n");
+          try {
+            const [video, instagram, ...extra] = line
+              .split("|")
+              .map((s) => s.trim());
+            if (extra.length || /\s/.test(video))
+              throw Error(
+                "Use one YouTube URL per line and | before Instagram.",
+              );
+            const response = await fetch("/data", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                action: "import",
+                revision: state.version,
+                record: { video, instagram, section },
+              }),
+            });
+            if (!response.ok) throw Error(await response.text());
+            const data = await response.json();
+            refresh(data);
+            first ??= data.imported;
+            const x = state.drafts.find((x) => x.id === data.imported);
+            messages.push(
+              i +
+                1 +
+                ". Saved · " +
+                x.title +
+                " · " +
+                x.credit +
+                " " +
+                data.notices.join(" "),
+            );
+          } catch (err) {
+            failed.push(line);
+            messages.push(i + 1 + ". " + err.message);
+          }
+        }
+        $("#urls").value = failed.join("\n");
+        const index = first
+          ? state.drafts.findIndex((x) => x.id === first)
+          : [...state.drafts, ...state.rows].indexOf(selected);
+        $("#open").value = index < 0 ? "" : String(index);
+        if (first) edit(state.drafts[index]);
+        log.textContent = [
+          ...messages,
+          lines.length -
+            failed.length +
+            " drafts saved. Verify the channel, artwork rights, original episode details and written insight before review.",
+        ].join("\n");
+      } finally {
+        controls.forEach((c) => (c.disabled = false));
+        $("main").inert = false;
+      }
+    };
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        const action = e.submitter.value,
+          d = new FormData(form),
+          r = Object.fromEntries(d);
+        if (
+          !selected &&
+          [...state.drafts, ...state.rows].some((x) => x.id === r.id)
+        )
+          throw Error("ID exists. Open the saved revision.");
+        if (
+          ["approve", "archive"].includes(action) &&
+          !confirm(action + " " + r.id + "? This changes the next release.")
+        )
+          return;
+        r.tags = d.getAll("tags");
+        r.featured = d.has("featured");
+        r.opinion = d.has("opinion");
+        if (r.published)
+          r.published += (r.published.length === 16 ? ":00" : "") + "+05:30";
+        if (
+          state.sections.find((s) => s.path === r.section).format === "Article"
+        )
+          r.number = r.video = r.duration = r.instagram = "";
+        if (r.instagram) r.instagram = r.instagram.trim().split(/[?#]/)[0];
+        for (const [key, names] of [
+          ["sources", ["title", "url", "publisher", "date"]],
+          ["corrections", ["date", "note"]],
+        ])
+          r[key] = r[key]
+            .split("\n")
+            .filter(Boolean)
+            .map((line) =>
+              Object.fromEntries(
+                names.map((k, i) => [k, line.split("|")[i]?.trim() || ""]),
+              ),
+            );
+        const editor = r.editor;
+        delete r.editor;
+        const response = await fetch("/data", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            record: r,
+            revision: state.version,
+            action,
+            editor,
+          }),
+        });
+        if (!response.ok) throw Error(await response.text());
+        refresh(await response.json());
+        const x = (
+          action === "review" || action === "draft" ? state.drafts : state.rows
+        ).find((x) => x.id === r.id);
+        edit(x);
+        $("#open").value = [...state.drafts, ...state.rows].indexOf(x);
+        $("output").textContent = "Saved · " + x.status;
+      } catch (err) {
+        $("output").textContent = err.message;
+      }
+    };
+    fetch("/data")
+      .then((r) => r.json())
+      .then((data) => {
+        refresh(data);
+        for (const s of data.sections)
+          if (s.format !== "Article")
+            $("#target").add(new Option(s.name, s.path));
+        $("#hint").textContent = data.hasKey
+          ? "YouTube Data API enabled. Verify imported dates and durations."
+          : "Title and thumbnail lookup enabled. Enter date and duration manually or set YOUTUBE_API_KEY in .env.local.";
+        $("#import").disabled = false;
+        for (const s of data.sections)
+          f.section.add(new Option(s.name, s.path));
+        for (const [k, t] of Object.entries(data.topics)) {
+          let l = document.createElement("label"),
+            b = document.createElement("input");
+          b.type = "checkbox";
+          b.name = "tags";
+          b.value = k;
+          l.append(b, t);
+          $("fieldset").append(l);
+        }
+        preview();
+      });
+  </script>
+</html>
